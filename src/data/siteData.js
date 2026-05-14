@@ -1,0 +1,345 @@
+import logo from '../components/LOGO Laminor Uz  Jpg (2).jpg'
+import heroInterior from '../components/Mesa de trabajo 3.jpg'
+import aboutInterior from '../components/Mesa de trabajo 2.jpg'
+import classicOne from '../components/1/1.jpg'
+import classicTwo from '../components/2/2.jpg'
+import classicThree from '../components/3/3.png'
+import classicFour from '../components/4/4.jpg'
+import comfortOne from '../components/5/5.jpg'
+import comfortTwo from '../components/6/6.jpg'
+import comfortThree from '../components/7/15.jpg'
+import comfortFour from '../components/8/8.jpg'
+import comfortFive from '../components/9/9.jpg'
+import grandOne from '../components/10/10.jpg'
+import grandTwo from '../components/11/11.jpg'
+import grandThree from '../components/12/12.jpg'
+import grandFour from '../components/13/16.jpg'
+import grandFive from '../components/14/14.jpg'
+
+export const brandAssets = {
+  logo,
+  heroInterior,
+  aboutInterior,
+}
+
+export const primaryNavItems = [
+  { to: '/', label: 'Bosh sahifa' },
+  { to: '/catalog', label: 'Katalog' },
+  { to: '/favorites', label: 'Saqlanganlar' },
+  { to: '/about', label: 'Biz haqimizda' },
+  { to: '/contact', label: 'Aloqa' },
+]
+
+export const mobileNavItems = [...primaryNavItems, { to: '/dashboard', label: 'Dashboard' }]
+
+export const whyUs = [
+  {
+    icon: '01',
+    title: '13+ yillik tajriba',
+    description: 'Bozorda shakllangan tajriba va mijozlar ishonchi asosida premium pol qoplamalarini taqdim etamiz.',
+  },
+  {
+    icon: '02',
+    title: 'Xalqaro standart',
+    description: "Mahsulotlar qat'iy nazoratdan o'tadi va AC5 / 33 klass kabi mustahkamlik ko'rsatkichlariga ega.",
+  },
+  {
+    icon: '03',
+    title: 'Namlikka chidamli himoya',
+    description: 'Heat-resistant va waterproof super wax texnologiyalari kundalik foydalanishda barqarorlik beradi.',
+  },
+  {
+    icon: '04',
+    title: 'Premium estetika',
+    description: "EIR sinhron surface va U-Groove yechimlari real yog'och hissini va hashamatli ko'rinishni yaratadi.",
+  },
+]
+
+export const products = [
+  {
+    id: 1,
+    category: 'Classic',
+    name: 'Natural Oak 161',
+    dims: '1220×240×8 mm',
+    thickness: '8 mm',
+    price: 118000,
+    image: classicOne,
+    density: 'HDF / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: "Yengil va universal interyerlar uchun toza chiziqli, tabiiy ko'rinishdagi yechim.",
+    tags: ['Waterproof', 'Heat-resistant'],
+    colors: ['#d8c3a7', '#b99e7f'],
+    stock: 26,
+    badge: 'new',
+  },
+  {
+    id: 2,
+    category: 'Classic',
+    name: 'Soft Beige 165',
+    dims: '1220×240×8 mm',
+    thickness: '8 mm',
+    price: 121000,
+    image: classicTwo,
+    density: 'HDF / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: 'Bej ohangli premium tekstura, kvartira va showroomlar uchun juda mos.',
+    tags: ['EIR Surface', 'U-Groove'],
+    colors: ['#cab090', '#ede1cf'],
+    stock: 14,
+    badge: 'hot',
+  },
+  {
+    id: 3,
+    category: 'Classic',
+    name: 'Modern Grain 163',
+    dims: '1220×240×8 mm',
+    thickness: '8 mm',
+    price: 124000,
+    image: classicThree,
+    density: 'HDF / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: "Klassik yog'och fakturasini zamonaviy ko'rinish bilan birlashtirgan model.",
+    tags: ['Waterproof', 'Durable'],
+    colors: ['#8d7252', '#b09272'],
+    stock: 18,
+    badge: 'eco',
+  },
+  {
+    id: 4,
+    category: 'Classic',
+    name: 'Light Harmony 1610',
+    dims: '1220×240×8 mm',
+    thickness: '8 mm',
+    price: 119000,
+    image: classicFour,
+    density: 'HDF / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: "Yorug' interyerlar uchun nafis, tinch va sotuvda oson tavsiya qilinadigan rang.",
+    tags: ['Wax Coating', 'Easy Care'],
+    colors: ['#b79a80', '#dbc3b0'],
+    stock: 31,
+    badge: 'sale',
+  },
+  {
+    id: 5,
+    category: 'Comfort',
+    name: 'Warm Cedar 063',
+    dims: '1220×240×10 mm',
+    thickness: '10 mm',
+    price: 143000,
+    image: comfortOne,
+    density: 'HDF / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: "Qalinroq struktura va issiq rang bilan uy interyeriga boyroq hissiyot beradi.",
+    tags: ['Heat-resistant', 'Waterproof'],
+    colors: ['#7d5e43', '#aa8665'],
+    stock: 22,
+    badge: 'new',
+  },
+  {
+    id: 6,
+    category: 'Comfort',
+    name: 'Nordic Sand 062',
+    dims: '1220×240×10 mm',
+    thickness: '10 mm',
+    price: 145000,
+    image: comfortTwo,
+    density: 'HDF / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: "Minimalist va premium ko'rinish uchun skandinav uslubidagi rang balansi.",
+    tags: ['EIR Surface', 'Premium Touch'],
+    colors: ['#99816d', '#cfb79f'],
+    stock: 19,
+    badge: 'eco',
+  },
+  {
+    id: 7,
+    category: 'Comfort',
+    name: 'French Chevron 1262',
+    dims: '1220×240×10 mm',
+    thickness: '10 mm',
+    price: 151000,
+    image: comfortThree,
+    density: 'HDF / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: "Naqshli premium joylar va dizayn loyihalari uchun kuchli vizual aksent.",
+    tags: ['Designer', 'U-Groove'],
+    colors: ['#8f6f54', '#c9b095'],
+    stock: 11,
+    badge: 'hot',
+  },
+  {
+    id: 8,
+    category: 'Comfort',
+    name: 'Woodline 060',
+    dims: '1220×240×10 mm',
+    thickness: '10 mm',
+    price: 148000,
+    image: comfortFour,
+    density: 'HDF / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: "Sotuv uchun ishonchli, ko'p interyer bilan mos tushadigan tijoriy model.",
+    tags: ['Waterproof', 'Heat-resistant'],
+    colors: ['#7a6558', '#bba89a'],
+    stock: 27,
+    badge: 'sale',
+  },
+  {
+    id: 9,
+    category: 'Comfort',
+    name: 'Graph Oak 164',
+    dims: '1220×240×10 mm',
+    thickness: '10 mm',
+    price: 149000,
+    image: comfortFive,
+    density: 'HDF / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: "To'qroq va boy fakturali yechim, premium kabinet va ofislar uchun mos.",
+    tags: ['Sync Surface', 'Luxury'],
+    colors: ['#927865', '#d7c0ad'],
+    stock: 17,
+    badge: 'new',
+  },
+  {
+    id: 10,
+    category: 'Grand',
+    name: 'Prime Line 285',
+    dims: '1220×400×12 mm',
+    thickness: '12 mm',
+    price: 168000,
+    image: grandOne,
+    density: 'Green Core / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: 'Keng format va green core bilan flagship segment uchun maxsus yechim.',
+    tags: ['Green Core', 'Waterproof'],
+    colors: ['#92734f', '#c4a179'],
+    stock: 20,
+    badge: 'eco',
+  },
+  {
+    id: 11,
+    category: 'Grand',
+    name: 'Urban Oak 2811',
+    dims: '1220×400×12 mm',
+    thickness: '12 mm',
+    price: 171000,
+    image: grandTwo,
+    density: 'Green Core / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: "Keng xonalarda kuchli premium effekt beradigan urban uslubidagi kolleksiya.",
+    tags: ['Wide Format', 'EIR Surface'],
+    colors: ['#7f6653', '#b89f8b'],
+    stock: 13,
+    badge: 'hot',
+  },
+  {
+    id: 12,
+    category: 'Grand',
+    name: 'Grand Beige 281',
+    dims: '1220×400×12 mm',
+    thickness: '12 mm',
+    price: 172000,
+    image: grandThree,
+    density: 'Green Core / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: "Yirik formatdagi yorug' premium model, mehmonxona va villa loyihalari uchun ideal.",
+    tags: ['Heat-resistant', 'Luxury'],
+    colors: ['#b39475', '#d7b89a'],
+    stock: 12,
+    badge: 'sale',
+  },
+  {
+    id: 13,
+    category: 'Grand',
+    name: 'Chevron Luxe 1268',
+    dims: '1220×240×12 mm',
+    thickness: '12 mm',
+    price: 175000,
+    image: grandFour,
+    density: 'Green Core / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: "Naqshli yuqori segment modeli, hashamatli interyerlar uchun o'tkir ko'rinish beradi.",
+    tags: ['French Pattern', 'Premium'],
+    colors: ['#8b6c4e', '#cab093'],
+    stock: 9,
+    badge: 'new',
+  },
+  {
+    id: 14,
+    category: 'Grand',
+    name: 'Heritage 2810',
+    dims: '1220×400×12 mm',
+    thickness: '12 mm',
+    price: 176000,
+    image: grandFive,
+    density: 'Green Core / 860 kg/m3',
+    rating: 'AC5 / 33 klass',
+    summary: "Eng kuchli va premium taqdimot uchun mo'ljallangan flagship kolleksiya.",
+    tags: ['Green Core', 'Flagship'],
+    colors: ['#6c553e', '#a78968'],
+    stock: 16,
+    badge: 'eco',
+  },
+]
+
+export const team = [
+  {
+    initials: 'AK',
+    name: 'Akbar Karimov',
+    role: 'Bosh direktor',
+    description: "13 yillik tajriba bilan kompaniyani rivojlantiradi. Ustuvor yo'nalish: sifat va mijoz mamnuniyati.",
+    tone: 'bg-[var(--color-blue)]',
+  },
+  {
+    initials: 'MU',
+    name: 'Malika Umarova',
+    role: "Savdo bo'limi boshlig'i",
+    description: "Mijozlar bilan ishlash, hamkorlik va savdo strategiyasini boshqaradi. Har bir loyiha uchun alohida yondashuv beradi.",
+    tone: 'bg-[var(--color-orange)]',
+  },
+  {
+    initials: 'SR',
+    name: 'Sardor Raximov',
+    role: 'Texnik mutaxassis',
+    description: "Mahsulot sifati nazorati, HDF texnologiyasi va texnik tavsiyalar bo'yicha jamoaning asosiy eksperti.",
+    tone: 'bg-[var(--color-green)]',
+  },
+]
+
+export const badgeMap = {
+  hot: 'badge-hot',
+  new: 'badge-new',
+  sale: 'badge-sale',
+  eco: 'badge-eco',
+}
+
+export const badgeLabel = {
+  hot: 'Hit',
+  new: 'New',
+  sale: 'Sale',
+  eco: 'Eco',
+}
+
+export const defaultFilters = {
+  categories: ['Classic', 'Comfort', 'Grand'],
+  thicknesses: ['8 mm', '10 mm', '12 mm'],
+  tags: [],
+}
+
+export const sortOptions = [
+  { value: 'popular', label: 'Ommabop' },
+  { value: 'cheap', label: 'Arzonroq' },
+  { value: 'premium', label: 'Qimmatroq' },
+  { value: 'stock', label: "Omborda ko'p" },
+]
+
+export const contactGoals = [
+  { value: "Mahsulot haqida so'rov", label: "Mahsulot haqida so'rov" },
+  { value: "Narx haqida ma'lumot", label: "Narx haqida ma'lumot" },
+  { value: 'Yetkazib berish', label: 'Yetkazib berish' },
+  { value: "Buyurtma berish", label: "Buyurtma berish" },
+  { value: 'Hamkorlik', label: 'Hamkorlik' },
+  { value: 'Boshqa', label: 'Boshqa' },
+]
+
+export const formatPrice = (price) => `${price.toLocaleString('ru-RU')} so'm`

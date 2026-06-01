@@ -1203,12 +1203,16 @@ img {
   }
 
   .bottom-nav {
-    @apply fixed inset-x-0 bottom-0 z-50 grid grid-cols-4 border-t border-black/8 bg-white/95 px-2 py-2 backdrop-blur-md;
+    @apply fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-black/8 bg-white/95 px-1.5 pt-1.5 backdrop-blur-md;
+    padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
   }
 
   .bottom-nav a,
   .bottom-nav button {
-    @apply rounded-2xl px-2 py-3 text-[11px] font-semibold text-[var(--color-text-3)] transition;
+    @apply min-w-0 rounded-xl px-1.5 py-2 text-center text-[10px] font-semibold leading-tight text-[var(--color-text-3)] transition;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .bottom-nav a.active,

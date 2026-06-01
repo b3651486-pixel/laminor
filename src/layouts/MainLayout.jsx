@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState } from 'react'
 import Header from '../components/layout/Header'
 import MobileMenu from '../components/layout/MobileMenu'
 import Footer from '../components/layout/Footer'
-import BottomNav from '../components/layout/BottomNav'
 import CartPanel from '../components/overlays/CartPanel'
 import ProductModal from '../components/overlays/ProductModal'
 import { contactGoals, defaultFilters, products } from '../data/siteData'
@@ -221,7 +220,6 @@ function MainLayout() {
       </main>
 
       <Footer />
-      <BottomNav />
 
       <div
         className={`cart-overlay ${overlayOpen ? 'open' : ''}`}

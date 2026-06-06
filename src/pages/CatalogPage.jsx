@@ -2,6 +2,8 @@ import FancySelect from '../components/ui/FancySelect'
 import { FilterGroup, FilterOption } from '../components/ui/FilterControls'
 import ProductCard from '../components/catalog/ProductCard'
 import { products, sortOptions } from '../data/siteData'
+import { useLanguage } from '../context/LanguageContext'
+import { t } from '../data/translations'
 
 function CatalogPage({
   filters,
@@ -22,27 +24,33 @@ function CatalogPage({
   onOpenDetails,
   onAddToCart,
 }) {
+  const { language } = useLanguage()
+
+  const allCategories = ['Classic', 'Comfort', 'Grand']
+  const allThicknesses = ['8 mm', '10 mm', '12 mm']
+  const allTags = ['Waterproof', 'Heat-resistant', 'Green Core']
+
   return (
     <section className="catalog-page">
       <div className="catalog-hero">
         <div>
-          <div className="catalog-badge">Katalog</div>
-          <h1 className="catalog-title">Barcha Laminor kolleksiyalari</h1>
-          <p className="catalog-subtitle">Qalinlik, tekstura va texnologiya bo'yicha to'liq katalog.</p>
+          <div className="catalog-badge">{t('catalog_badge', language)}</div>
+          <h1 className="catalog-title">{t('catalog_title', language)}</h1>
+          <p className="catalog-subtitle">{t('catalog_subtitle', language)}</p>
         </div>
 
         <div className="catalog-stats">
           <div className="catalog-stat">
-            <strong>14</strong>
-            <span>Model</span>
+            <strong>{products.length}</strong>
+            <span>{t('catalog_stat_1', language)}</span>
           </div>
           <div className="catalog-stat">
-            <strong>3</strong>
-            <span>Kolleksiya</span>
+            <strong>{allCategories.length}</strong>
+            <span>{t('catalog_stat_2', language)}</span>
           </div>
           <div className="catalog-stat">
             <strong>AC5</strong>
-            <span>33 klass</span>
+            <span>{t('catalog_stat_3', language)}</span>
           </div>
         </div>
       </div>
@@ -50,28 +58,20 @@ function CatalogPage({
       <div className="catalog-main">
         <aside className={`catalog-sidebar ${filtersOpen ? 'open' : ''}`}>
           <div className="sidebar-mobile-head">
-            <span>Filtrlar</span>
-            <button type="button" onClick={() => onSetFiltersOpen(false)}>
-              ×
-            </button>
+            <span>{t('catalog_filters', language)}</span>
+            <button type="button" onClick={() => onSetFiltersOpen(false)}>×</button>
           </div>
 
-          <div className="sidebar-label">Filtrlar</div>
-
           <FilterGroup
-            title="Kategoriya"
-            action="Tozalash"
-            onAction={() => {
-              ;['Classic', 'Comfort', 'Grand'].forEach((item) => {
-                if (!filters.categories.includes(item)) onToggleFilter('categories', item)
-              })
-            }}
+            title={t('catalog_filter_category', language)}
+            action={t('catalog_filter_clear', language)}
+            onAction={() => onResetFilters()}
           >
-            {['Classic', 'Comfort', 'Grand'].map((item) => (
+            {allCategories.map((item) => (
               <FilterOption
                 key={item}
                 label={item}
-                count={products.filter((product) => product.category === item).length}
+                count={products.filter((p) => p.category === item).length}
                 active={filters.categories.includes(item)}
                 onClick={() => onToggleFilter('categories', item)}
               />
@@ -79,31 +79,27 @@ function CatalogPage({
           </FilterGroup>
 
           <FilterGroup
-            title="Qalinlik"
-            action="Tozalash"
-            onAction={() => {
-              ;['8 mm', '10 mm', '12 mm'].forEach((item) => {
-                if (!filters.thicknesses.includes(item)) onToggleFilter('thicknesses', item)
-              })
-            }}
+            title={t('catalog_filter_thickness', language)}
+            action={t('catalog_filter_clear', language)}
+            onAction={() => onResetFilters()}
           >
-            {['8 mm', '10 mm', '12 mm'].map((item) => (
+            {allThicknesses.map((item) => (
               <FilterOption
                 key={item}
                 label={item}
-                count={products.filter((product) => product.thickness === item).length}
+                count={products.filter((p) => p.thickness === item).length}
                 active={filters.thicknesses.includes(item)}
                 onClick={() => onToggleFilter('thicknesses', item)}
               />
             ))}
           </FilterGroup>
 
-          <FilterGroup title="Xususiyatlar">
-            {['Waterproof', 'Heat-resistant', 'Green Core'].map((item) => (
+          <FilterGroup title={t('catalog_filter_features', language)}>
+            {allTags.map((item) => (
               <FilterOption
                 key={item}
                 label={item}
-                count={products.filter((product) => product.tags.includes(item)).length}
+                count={products.filter((p) => p.tags.includes(item)).length}
                 active={filters.tags.includes(item)}
                 onClick={() => onToggleTagFilter(item)}
               />
@@ -111,58 +107,40 @@ function CatalogPage({
           </FilterGroup>
 
           <button type="button" className="reset-filters" onClick={onResetFilters}>
-            Barcha filtrlarni tiklash
+            {t('catalog_reset_filters', language)}
           </button>
         </aside>
 
         <div className="catalog-products">
           <div className="catalog-topbar">
             <div className="result-count">
-              <span>{filteredProducts.length}</span> ta mahsulot topildi
+              <span>{filteredProducts.length}</span> {t('catalog_result_count', language)}
             </div>
 
             <div className="catalog-actions-row">
               <input
                 value={search}
-                onChange={(event) => onSetSearch(event.target.value)}
+                onChange={(e) => onSetSearch(e.target.value)}
                 className="search-input"
-                placeholder="Mahsulot qidirish..."
+                placeholder={t('catalog_search_placeholder', language)}
               />
 
-              <FancySelect value={sortBy} onChange={onSetSortBy} options={sortOptions} className="catalog-sort" />
+              <FancySelect value={sortBy} onChange={onSetSortBy} options={sortOptions} />
 
-              <button type="button" className="mobile-filter-btn lg:hidden" onClick={() => onSetFiltersOpen(true)}>
-                Filtrlar
+              <button className="mobile-filter-btn" onClick={() => onSetFiltersOpen(true)}>
+                {t('catalog_filter_btn', language)}
               </button>
 
               <div className="view-switch">
-                <button
-                  type="button"
-                  className={`view-chip ${viewMode === 'grid' ? 'active' : ''}`}
-                  onClick={() => onSetViewMode('grid')}
-                >
+                <button className={viewMode === 'grid' ? 'active' : ''} onClick={() => onSetViewMode('grid')}>
                   Grid
                 </button>
-                <button
-                  type="button"
-                  className={`view-chip ${viewMode === 'list' ? 'active' : ''}`}
-                  onClick={() => onSetViewMode('list')}
-                >
+                <button className={viewMode === 'list' ? 'active' : ''} onClick={() => onSetViewMode('list')}>
                   List
                 </button>
               </div>
             </div>
           </div>
-
-          {!!filters.tags.length && (
-            <div className="active-filters">
-              {filters.tags.map((tag) => (
-                <button key={tag} type="button" className="active-filter-tag" onClick={() => onToggleTagFilter(tag)}>
-                  {tag} ×
-                </button>
-              ))}
-            </div>
-          )}
 
           <div className={`product-grid ${viewMode === 'list' ? 'list-mode' : ''}`}>
             {filteredProducts.map((product) => (

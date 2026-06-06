@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
@@ -22,8 +22,9 @@ function ProfilePage() {
   })
 
   // If user is already logged in, show profile by default
-  useState(() => {
+  useEffect(() => {
     if (isAuthenticated && user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setMode('profile')
       setFormData({
         name: user.name || '',
@@ -32,7 +33,7 @@ function ProfilePage() {
         password: '',
       })
     }
-  })
+  }, [isAuthenticated, user])
 
   const handleInputChange = (e) => {
     const { name, value } = e.target
@@ -57,9 +58,9 @@ function ProfilePage() {
     if (result.success) {
       setSuccess('Tizimga muvaffaqiyatli kirdingiz!')
       setMode('profile')
-      // Redirect admin to dashboard
+      // Redirect admin to admin dashboard
       if (isAdmin()) {
-        navigate('/dashboard')
+        navigate('/admin')
       }
     } else {
       setError(result.error)
@@ -426,24 +427,17 @@ function ProfilePage() {
               </form>
             </div>
 
-            {/* Admin Panel Link */}
+            {/* Admin Dashboard Link */}
             {user?.role === 'admin' && (
               <div className="profile-admin-section">
-                <h2 className="profile-section-title">Admin Panel</h2>
+                <h2 className="profile-section-title">Admin Dashboard</h2>
                 <div className="profile-admin-actions">
                   <button
                     type="button"
                     onClick={() => navigate('/admin')}
                     className="btn-blue"
                   >
-                    Mahsulotlarni boshqarish
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/dashboard')}
-                    className="see-all-btn"
-                  >
-                    Dashboard
+                    Dashboardni ochish
                   </button>
                 </div>
               </div>

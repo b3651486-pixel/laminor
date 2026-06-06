@@ -1,42 +1,78 @@
 import { Link } from 'react-router-dom'
-import { brandAssets, formatPrice, products, whyUs } from '../data/siteData'
+import { useEffect, useState } from 'react'
+import { formatPrice, products } from '../data/siteData'
+import { useLanguage } from '../context/LanguageContext'
+import { t } from '../data/translations'
+import glavniyPhoto1 from '../components/glavniy_photo1.jpg'
+import glavniyPhoto2 from '../components/glavniy_photo2.jpg'
+import glavniyPhoto3 from '../components/glavniy_photo3.jpg'
 
 function HomePage({ onOpenDetails, onAddToCart }) {
+  const { language } = useLanguage()
   const featuredProducts = products.slice(0, 3)
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  
+  // Carousel images - hero background carousel
+  const carouselImages = [glavniyPhoto1, glavniyPhoto2, glavniyPhoto3]
+
+  useEffect(() => {
+    if (carouselImages.length === 0) return
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % carouselImages.length)
+    }, 3000)
+    return () => clearInterval(interval)
+  }, [carouselImages.length])
 
   return (
     <>
       <section className="hero-section">
+        {/* Carousel Background */}
+        <div className="hero-carousel-bg">
+          {carouselImages.map((image, index) => (
+            <img
+              key={index}
+              src={image}
+              alt={`Laminor premium ${index + 1}`}
+              className="hero-carousel-image"
+              style={{
+                opacity: index === currentImageIndex ? 0.8 : 0,
+                transition: 'opacity 1s ease-in-out',
+              }}
+              fetchPriority={index === 0 ? 'high' : 'low'}
+            />
+          ))}
+          <div className="hero-overlay" />
+        </div>
+
+        {/* Content - Text Layer */}
         <div className="hero-pattern" />
         <div className="hero-copy">
           <div className="hero-badge">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            <span>Premium sifatli pol qoplamalari</span>
+            <span>{t('hero_badge', language)}</span>
           </div>
           <h1 className="hero-title">
-            Laminor
-            <span className="text-[var(--color-blue)]"> premium</span>
-            <span className="hero-outline">makon yaratadi</span>
+            {t('hero_title_1', language)}
+            <span className="text-[var(--color-blue)]"> {t('hero_title_2', language)}</span>
+            <span className="hero-outline">{t('hero_title_3', language)}</span>
           </h1>
-          <p className="hero-tagline">Mustahkam. Chiroyli. Ishonchli.</p>
+          <p className="hero-tagline">{t('hero_tagline', language)}</p>
           <p className="hero-description">
-            Biz har bir uyda qulaylik va sifatni yaratamiz. 13 yildan ortiq tajriba, zamonaviy
-            texnologiyalar va yuqori sifatli xom ashyo bilan Laminor minglab mijozlar ishonchini
-            qozongan premium pol qoplamalari brendidir.
+            {t('hero_description', language)}
           </p>
           <div className="hero-actions">
             <Link to="/catalog" className="btn-blue">
-              Katalogni ko'rish
+              {t('hero_btn_catalog', language)}
             </Link>
             <Link to="/about" className="btn-ghost">
-              Biz haqimizda
+              {t('hero_btn_about', language)}
             </Link>
           </div>
           <div className="hero-stats">
             {[
-              ['13+', 'YIL TAJRIBA'],
-              ['860', 'HDF ZICHLIGI'],
-              ['AC5', '33 KLASS'],
+              [t('hero_stat_1', language), t('hero_stat_1_label', language)],
+              [t('hero_stat_2', language), t('hero_stat_2_label', language)],
+              [t('hero_stat_3', language), t('hero_stat_3_label', language)],
             ].map(([value, label]) => (
               <div key={label} className="hero-stat">
                 <div className="hero-stat-value">{value}</div>
@@ -46,50 +82,30 @@ function HomePage({ onOpenDetails, onAddToCart }) {
           </div>
         </div>
 
+        {/* Right Side Visual - Desktop Only */}
         <div className="hero-visual">
-          <img
-            src={brandAssets.heroInterior}
-            alt="Laminor interior"
-            className="h-full w-full object-cover opacity-80"
-            fetchPriority="high"
-          />
-          <div className="hero-overlay" />
-          <div className="hero-product-card">
-            <div className="hero-product-label">Flagship Series</div>
-            <div className="hero-product-name">Grand 12 mm</div>
-            <div className="space-y-2">
-              <div className="hero-product-row">
-                <span>O'lcham</span>
-                <span>1220×400×12 mm</span>
-              </div>
-              <div className="hero-product-row">
-                <span>Asos</span>
-                <span>Green Core</span>
-              </div>
-              <div className="hero-product-row">
-                <span>Mustahkamlik</span>
-                <span>AC5 / 33</span>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
       <section className="section-white">
         <div className="section-header">
-          <div className="section-pill">Biz bilan tanishing</div>
+          <div className="section-pill">{language === 'uz' ? 'Biz bilan tanishing' : 'О нас'}</div>
           <h2 className="section-title">
-            Har bir uyda <span>qulaylik va sifat</span>
+            {t('why_us_title', language)} <span>{t('why_us_title_blue', language)}</span>
           </h2>
           <p className="section-subtitle">
-            Barcha mahsulotlar xalqaro sifat standartlariga javob beradi va qat'iy nazoratdan o'tadi.
+            {t('why_us_subtitle', language)}
           </p>
         </div>
 
         <div className="why-grid">
-          {whyUs.map((item) => (
+          {[
+            { title: t('why_us_1', language), description: t('why_us_1_desc', language) },
+            { title: t('why_us_2', language), description: t('why_us_2_desc', language) },
+            { title: t('why_us_3', language), description: t('why_us_3_desc', language) },
+            { title: t('why_us_4', language), description: t('why_us_4_desc', language) },
+          ].map((item) => (
             <article key={item.title} className="why-card">
-              <div className="why-icon">{item.icon}</div>
               <h3 className="why-title">{item.title}</h3>
               <p className="why-description">{item.description}</p>
             </article>
@@ -101,13 +117,13 @@ function HomePage({ onOpenDetails, onAddToCart }) {
         <div className="mx-auto flex max-w-[1400px] flex-col gap-8 px-4 md:px-10">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <div className="section-pill">Mashhur mahsulotlar</div>
+              <div className="section-pill">{t('featured_subtitle', language)}</div>
               <h2 className="section-title left">
-                Sotuvga tayyor <span>premium kolleksiya</span>
+                {t('featured_title', language)} <span>{t('featured_subtitle_blue', language)}</span>
               </h2>
             </div>
             <Link to="/catalog" className="see-all-btn">
-              Barchasini ko'rish
+              {t('featured_see_all', language)}
             </Link>
           </div>
 
@@ -123,10 +139,10 @@ function HomePage({ onOpenDetails, onAddToCart }) {
                     <div className="preview-price">{formatPrice(product.price)}</div>
                     <div className="flex gap-2">
                       <button type="button" className="preview-btn subtle" onClick={() => onOpenDetails(product)}>
-                        Ko'rish
+                        {t('featured_view', language)}
                       </button>
                       <button type="button" className="preview-btn" onClick={() => onAddToCart(product)}>
-                        Savatga
+                        {t('featured_add_cart', language)}
                       </button>
                     </div>
                   </div>
@@ -140,17 +156,17 @@ function HomePage({ onOpenDetails, onAddToCart }) {
       <section className="px-4 pb-24 md:px-10">
         <div className="cta-banner">
           <div className="cta-copy">
-            <h2 className="cta-title">Zamonaviy interyer uchun ishonchli pol qoplamasi kerakmi?</h2>
+            <h2 className="cta-title">{t('cta_title', language)}</h2>
             <p className="cta-subtitle">
-              Sizning loyiha, showroom yoki savdo uchun eng mos Laminor kolleksiyasini bir joyda jamladik.
+              {t('cta_subtitle', language)}
             </p>
           </div>
           <div className="cta-actions">
             <Link to="/catalog" className="btn-white">
-              Katalogga o'tish
+              {t('cta_btn_catalog', language)}
             </Link>
             <Link to="/contact" className="btn-outline">
-              Bog'lanish
+              {t('cta_btn_contact', language)}
             </Link>
           </div>
         </div>

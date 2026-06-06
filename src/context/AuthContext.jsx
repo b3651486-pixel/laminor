@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import { createContext, useContext, useState } from 'react'
 
 const AuthContext = createContext(null)
 
@@ -25,29 +25,28 @@ const DEFAULT_USERS = [
 ]
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [users, setUsers] = useState(DEFAULT_USERS)
-
-  useEffect(() => {
-    // Load user from localStorage on mount
+  const [user, setUser] = useState(() => {
     const savedUser = localStorage.getItem('laminor_user')
-    if (savedUser) {
-      try {
-        setUser(JSON.parse(savedUser))
-      } catch (e) {
-        console.error('Failed to parse saved user:', e)
-      }
+    if (!savedUser) return null
+
+    try {
+      return JSON.parse(savedUser)
+    } catch (error) {
+      console.error('Failed to parse saved user:', error)
+      return null
     }
-    setLoading(false)
-  }, [])
+  })
+  const [loading] = useState(false)
+  const [users, setUsers] = useState(DEFAULT_USERS)
 
   const login = (email, password) => {
     const foundUser = users.find(
       (u) => u.email.toLowerCase() === email.toLowerCase() && u.password === password,
     )
     if (foundUser) {
-      const { password: _, ...userWithoutPassword } = foundUser
+      const userWithoutPassword = Object.fromEntries(
+        Object.entries(foundUser).filter(([key]) => key !== 'password'),
+      )
       setUser(userWithoutPassword)
       localStorage.setItem('laminor_user', JSON.stringify(userWithoutPassword))
       return { success: true, user: userWithoutPassword }
@@ -75,7 +74,9 @@ export function AuthProvider({ children }) {
 
     setUsers([...users, newUser])
 
-    const { password: _, ...userWithoutPassword } = newUser
+    const userWithoutPassword = Object.fromEntries(
+      Object.entries(newUser).filter(([key]) => key !== 'password'),
+    )
     setUser(userWithoutPassword)
     localStorage.setItem('laminor_user', JSON.stringify(userWithoutPassword))
 
@@ -140,6 +141,7 @@ export function AuthProvider({ children }) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext)
   if (!context) {

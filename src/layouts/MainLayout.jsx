@@ -6,9 +6,12 @@ import Footer from '../components/layout/Footer'
 import CartPanel from '../components/overlays/CartPanel'
 import ProductModal from '../components/overlays/ProductModal'
 import { contactGoals, defaultFilters, products } from '../data/siteData'
+import { useLanguage } from '../context/LanguageContext'
+import { t } from '../data/translations'
 
 function MainLayout() {
   const navigate = useNavigate()
+  const { language } = useLanguage()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(false)
@@ -88,7 +91,7 @@ function MainLayout() {
       }
       return [...prev, { ...product, qty: 1 }]
     })
-    pushToast(`"${product.name}" savatga qo'shildi`)
+    pushToast(`"${product.name}" ${t('toast_added_to_cart', language)}`)
   }
 
   const changeQty = (id, delta) => {
@@ -101,14 +104,14 @@ function MainLayout() {
 
   const removeFromCart = (id) => {
     setCart((prev) => prev.filter((item) => item.id !== id))
-    pushToast("Mahsulot savatdan olib tashlandi")
+    pushToast(t('toast_removed_from_cart', language))
   }
 
   const toggleFavorite = (id) => {
     const product = products.find((item) => item.id === id)
     setFavorites((prev) => {
       const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-      pushToast(prev.includes(id) ? 'Saqlanganlardan olib tashlandi' : `"${product?.name}" saqlab qo'yildi`)
+      pushToast(prev.includes(id) ? t('toast_removed_favorite', language) : `"${product?.name}" ${t('toast_saved', language)}`)
       return next
     })
   }
@@ -133,7 +136,7 @@ function MainLayout() {
     setFilters(defaultFilters)
     setSearch('')
     setSortBy('popular')
-    pushToast('Filtrlar tiklandi')
+    pushToast(t('toast_filters_reset', language))
   }
 
   const handleContactChange = (event) => {
@@ -147,7 +150,7 @@ function MainLayout() {
 
   const submitContact = () => {
     if (!contactForm.name.trim() || !contactForm.phone.trim()) {
-      pushToast('Ism va telefonni kiriting')
+      pushToast(t('toast_enter_name_phone', language))
       return
     }
 
@@ -155,13 +158,13 @@ function MainLayout() {
 
     window.setTimeout(() => {
       setContactStatus('sent')
-      pushToast("Xabaringiz qabul qilindi. Tez orada siz bilan bog'lanamiz.")
+      pushToast(t('toast_message_received', language))
     }, 1100)
   }
 
   const handleCheckout = () => {
     if (!cart.length) {
-      pushToast("Savat hozircha bo'sh")
+      pushToast(t('toast_empty_cart', language))
       return
     }
 
@@ -172,13 +175,13 @@ function MainLayout() {
       goal: 'Buyurtma berish',
       message: `Buyurtma: ${cart.map((item) => `${item.name} x${item.qty}`).join(', ')}`,
     }))
-    pushToast("Buyurtma formasi tayyorlandi")
+    pushToast(t('toast_order_prepared', language))
   }
 
   const overlayOpen = cartOpen || filtersOpen || mobileMenuOpen || selectedProduct
 
   return (
-    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)]">
+    <div className="flex min-h-screen flex-col bg-[var(--color-bg)] text-[var(--color-text)]">
       <Header
         cartCount={cartCount}
         favoritesCount={favorites.length}
@@ -188,7 +191,7 @@ function MainLayout() {
 
       <MobileMenu open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
 
-      <main className="pt-16">
+      <main className="flex-1 pt-16">
         <Outlet
           context={{
             cart,

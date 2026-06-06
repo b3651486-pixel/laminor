@@ -1,6 +1,23 @@
+import { useState } from 'react'
 import { badgeLabel, badgeMap, formatPrice } from '../../data/siteData'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 function ProductCard({ product, listMode, favorites, onToggleFavorite, onOpenDetails, onAddToCart }) {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+
+  const images = product.images && product.images.length > 0 ? product.images : [product.image]
+  const hasMultipleImages = images.length > 1
+
+  const goToPrevious = (e) => {
+    e.stopPropagation()
+    setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1))
+  }
+
+  const goToNext = (e) => {
+    e.stopPropagation()
+    setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1))
+  }
+
   return (
     <article className={`product-card ${listMode ? 'list-card' : ''}`}>
       <div className="product-badges">
@@ -12,7 +29,43 @@ function ProductCard({ product, listMode, favorites, onToggleFavorite, onOpenDet
       </button>
 
       <div className="product-image-wrap">
-        <img src={product.image} alt={product.name} className="product-image" loading="lazy" />
+        <img src={images[currentImageIndex]} alt={product.name} className="product-image" loading="lazy" />
+        
+        {hasMultipleImages && (
+          <>
+            <button 
+              type="button" 
+              className="product-card-carousel-prev"
+              onClick={goToPrevious}
+              aria-label="Previous image"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button 
+              type="button" 
+              className="product-card-carousel-next"
+              onClick={goToNext}
+              aria-label="Next image"
+            >
+              <ChevronRight size={16} />
+            </button>
+
+            <div className="product-card-indicators">
+              {images.map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  className={`product-card-indicator ${index === currentImageIndex ? 'active' : ''}`}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setCurrentImageIndex(index)
+                  }}
+                  aria-label={`Image ${index + 1}`}
+                />
+              ))}
+            </div>
+          </>
+        )}
       </div>
 
       <div className="product-body">

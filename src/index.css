@@ -17,6 +17,33 @@
   --color-border: #e2dfd8;
 }
 
+/* Dark theme (default) */
+:root {
+  --color-bg: #f0efeb;
+  --color-white: #ffffff;
+  --color-black: #0f0f0d;
+  --color-blue: #2563ff;
+  --color-blue-dark: #1a4fe8;
+  --color-blue-light: #eef2ff;
+  --color-orange: #ff5c1a;
+  --color-green: #16a34a;
+  --color-text: #0f0f0d;
+  --color-text-2: #52504a;
+  --color-text-3: #9a978e;
+  --color-border: #e2dfd8;
+}
+
+/* Light theme */
+:root.light {
+  --color-bg: #ffffff;
+  --color-white: #0f0f0d;
+  --color-black: #f0efeb;
+  --color-text: #0f0f0d;
+  --color-text-2: #52504a;
+  --color-text-3: #9a978e;
+  --color-border: #e2dfd8;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -27,6 +54,7 @@ body {
   color: var(--color-text);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 * {
@@ -150,9 +178,18 @@ img {
     @apply relative grid min-h-[calc(100vh-64px)] overflow-hidden bg-[var(--color-black)] lg:grid-cols-2;
   }
 
+  .hero-carousel-bg {
+    @apply absolute inset-0 z-0;
+  }
+
+  .hero-carousel-image {
+    @apply absolute inset-0 h-full w-full object-cover;
+  }
+
   .hero-pattern {
     position: absolute;
     inset: 0;
+    z-index: 1;
     background-image:
       repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(255, 255, 255, 0.012) 60px, rgba(255, 255, 255, 0.012) 61px),
       repeating-linear-gradient(-45deg, transparent, transparent 60px, rgba(255, 255, 255, 0.012) 60px, rgba(255, 255, 255, 0.012) 61px);
@@ -255,11 +292,11 @@ img {
   }
 
   .hero-visual {
-    @apply relative min-h-[340px] overflow-hidden sm:min-h-[420px] lg:min-h-[460px];
+    @apply hidden lg:block lg:relative lg:min-h-[340px] lg:overflow-hidden;
   }
 
   .hero-overlay {
-    @apply absolute inset-0 bg-gradient-to-t from-[var(--color-black)] via-black/10 to-transparent lg:bg-gradient-to-r lg:from-[var(--color-black)] lg:via-transparent lg:to-black/50;
+    @apply absolute inset-0 z-1 bg-gradient-to-t from-[var(--color-black)] via-black/10 to-transparent lg:bg-gradient-to-r lg:from-[var(--color-black)] lg:via-transparent lg:to-black/50;
   }
 
   .hero-product-card {
@@ -332,7 +369,7 @@ img {
   }
 
   .preview-grid {
-    @apply lg:grid-cols-3;
+    @apply grid-cols-2 lg:grid-cols-3;
   }
 
   .team-grid {
@@ -599,7 +636,7 @@ img {
   }
 
   .product-grid {
-    @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-3;
+    @apply grid grid-cols-2 gap-4 sm:grid-cols-2 xl:grid-cols-3;
   }
 
   .product-grid.list-mode {
@@ -654,6 +691,31 @@ img {
   .product-grid.list-mode .product-image,
   .product-card.list-card .product-image {
     @apply h-full min-h-[280px];
+  }
+
+  .product-card-carousel-prev,
+  .product-card-carousel-next {
+    @apply absolute top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white shadow-md transition hover:bg-black/70;
+  }
+
+  .product-card-carousel-prev {
+    @apply left-2;
+  }
+
+  .product-card-carousel-next {
+    @apply right-2;
+  }
+
+  .product-card-indicators {
+    @apply absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/40 p-1.5 backdrop-blur-sm;
+  }
+
+  .product-card-indicator {
+    @apply h-1.5 w-1.5 rounded-full bg-white/40 transition hover:bg-white/60;
+  }
+
+  .product-card-indicator.active {
+    @apply w-4 bg-white;
   }
 
   .color-strip {
@@ -899,7 +961,7 @@ img {
   }
 
   .site-footer {
-    @apply flex flex-col justify-between gap-2 bg-[var(--color-black)] px-4 py-8 pb-24 text-xs text-white/35 sm:px-6 md:flex-row md:px-16 md:pb-8;
+    @apply flex flex-col justify-between gap-2 bg-[var(--color-black)] px-4 py-8 text-xs text-white/35 sm:px-6 md:flex-row md:px-16;
   }
 
   .cart-overlay {
@@ -1040,6 +1102,35 @@ img {
 
   .product-modal-specs strong {
     @apply mt-2 block text-sm;
+  }
+
+  .product-modal-image-container {
+    @apply relative;
+  }
+
+  .product-modal-carousel-prev,
+  .product-modal-carousel-next {
+    @apply absolute top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white shadow-lg transition hover:bg-black/60;
+  }
+
+  .product-modal-carousel-prev {
+    @apply left-3 sm:left-4;
+  }
+
+  .product-modal-carousel-next {
+    @apply right-3 sm:right-4;
+  }
+
+  .product-modal-thumbnails {
+    @apply absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 gap-2 rounded-full bg-black/40 p-2 backdrop-blur-sm sm:bottom-4;
+  }
+
+  .product-modal-thumbnail {
+    @apply h-12 w-12 rounded-lg border-2 border-white/30 bg-cover bg-center transition hover:border-white sm:h-14 sm:w-14;
+  }
+
+  .product-modal-thumbnail.active {
+    @apply border-white;
   }
 
   .product-modal-foot {

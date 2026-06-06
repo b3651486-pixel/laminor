@@ -61,3 +61,5 @@ function CartPanel({ cart, cartCount, cartTotal, open, onClose, onChangeQty, onR
 }
 
 export default CartPanel
+
+

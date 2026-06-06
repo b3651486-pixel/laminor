@@ -1,26 +1,30 @@
 import FancySelect from '../components/ui/FancySelect'
 import { contactGoals } from '../data/siteData'
+import { useLanguage } from '../context/LanguageContext'
+import { t } from '../data/translations'
 
 function ContactPage({ contactForm, contactStatus, onContactChange, onContactGoalChange, onSubmit }) {
+  const { language } = useLanguage()
+
   return (
     <section className="contact-page">
       <div className="contact-hero">
-        <div className="section-pill">Aloqa</div>
+        <div className="section-pill">{t('contact_pill', language)}</div>
         <h1 className="contact-title">
-          Biz bilan <span>bog'laning</span>
+          {t('contact_title_1', language)}<span>{t('contact_title_2', language)}</span>
         </h1>
         <p className="contact-subtitle">
-          Savollaringiz, takliflaringiz yoki buyurtma berishni xohlaysizmi? Biz sizga tez va aniq javob beramiz.
+          {t('contact_subtitle', language)}
         </p>
       </div>
 
       <div className="contact-grid">
         <div className="contact-info">
           {[
-            ['Telefon', '+998 XX XXX XX XX', 'Dushanba — Shanba, 9:00 – 18:00'],
-            ['Email', 'info@laminor.uz', '24 soat ichida javob beramiz'],
-            ['Manzil', "Toshkent, O'zbekiston", 'Showroom va omborimiz'],
-            ['Ijtimoiy tarmoqlar', 'Telegram · Instagram', 'Tezroq javob olish uchun'],
+            [t('contact_info_phone', language), t('contact_info_phone_value', language), t('contact_info_phone_sub', language)],
+            [t('contact_info_email', language), t('contact_info_email_value', language), t('contact_info_email_sub', language)],
+            [t('contact_info_address', language), t('contact_info_address_value', language), t('contact_info_address_sub', language)],
+            [t('contact_info_social', language), t('contact_info_social_value', language), t('contact_info_social_sub', language)],
           ].map(([label, value, sub]) => (
             <div key={label} className="contact-card">
               <div>
@@ -32,91 +36,91 @@ function ContactPage({ contactForm, contactStatus, onContactChange, onContactGoa
           ))}
 
           <div className="hours-card">
-            <div className="hours-title">Ish vaqtlari</div>
+            <div className="hours-title">{t('contact_hours_title', language)}</div>
             <div className="hours-row">
-              <span>Dushanba – Juma</span>
-              <span>9:00 – 18:00</span>
+              <span>{t('contact_hours_mon_fri', language)}</span>
+              <span>{t('contact_hours_mon_fri_time', language)}</span>
             </div>
             <div className="hours-row">
-              <span>Shanba</span>
-              <span>10:00 – 16:00</span>
+              <span>{t('contact_hours_sat', language)}</span>
+              <span>{t('contact_hours_sat_time', language)}</span>
             </div>
             <div className="hours-row">
-              <span>Yakshanba</span>
-              <span className="text-red-500">Dam olish kuni</span>
+              <span>{t('contact_hours_sun', language)}</span>
+              <span className="text-red-500">{t('contact_hours_sun_time', language)}</span>
             </div>
           </div>
         </div>
 
         <div className="contact-form">
-          <div className="form-title">Xabar yuborish</div>
-          <div className="form-subtitle">Formani to'ldiring va biz tez orada siz bilan bog'lanamiz.</div>
+          <div className="form-title">{t('contact_form_title', language)}</div>
+          <div className="form-subtitle">{t('contact_form_subtitle', language)}</div>
 
           <div className="form-grid">
             <label className="form-group">
-              <span>Ism *</span>
+              <span>{t('contact_form_name', language)} *</span>
               <input
                 name="name"
                 value={contactForm.name}
                 onChange={onContactChange}
                 className="form-input"
-                placeholder="Ismingiz"
+                placeholder={t('contact_form_name_placeholder', language)}
               />
             </label>
             <label className="form-group">
-              <span>Telefon *</span>
+              <span>{t('contact_form_phone', language)} *</span>
               <input
                 name="phone"
                 value={contactForm.phone}
                 onChange={onContactChange}
                 className="form-input"
-                placeholder="+998 XX XXX XX XX"
+                placeholder={t('contact_form_phone_placeholder', language)}
               />
             </label>
           </div>
 
           <label className="form-group">
-            <span>Email</span>
+            <span>{t('contact_form_email', language)}</span>
             <input
               name="email"
               value={contactForm.email}
               onChange={onContactChange}
               className="form-input"
-              placeholder="email@example.com"
+              placeholder={t('contact_form_email_placeholder', language)}
             />
           </label>
 
           <label className="form-group">
-            <span>Maqsad</span>
+            <span>{t('contact_form_goal', language)}</span>
             <FancySelect value={contactForm.goal} onChange={onContactGoalChange} options={contactGoals} />
           </label>
 
           <label className="form-group">
-            <span>Xabar</span>
+            <span>{t('contact_form_message', language)}</span>
             <textarea
               name="message"
               value={contactForm.message}
               onChange={onContactChange}
               className="form-input min-h-32"
-              placeholder="Savolingiz yoki xabaringizni yozing..."
+              placeholder={t('contact_form_message_placeholder', language)}
             />
           </label>
 
           <button type="button" className="form-submit" onClick={onSubmit} disabled={contactStatus === 'loading'}>
             {contactStatus === 'loading'
-              ? 'Yuborilmoqda...'
+              ? t('contact_form_loading', language)
               : contactStatus === 'sent'
-                ? 'Xabar yuborildi'
-                : 'Yuborish'}
+                ? t('contact_form_sent', language)
+                : t('contact_form_submit', language)}
           </button>
-          <div className="form-note">Ma'lumotlaringiz xavfsiz saqlanadi</div>
+          <div className="form-note">{t('contact_form_note', language)}</div>
         </div>
       </div>
 
       <div className="map-section">
         <div className="map-box">
           <div className="map-pin">LAMINOR</div>
-          <div className="map-text">Toshkent, O'zbekiston</div>
+          <div className="map-text">{t('contact_map_text', language)}</div>
         </div>
       </div>
     </section>

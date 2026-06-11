@@ -250,7 +250,7 @@ img {
   .hero-actions,
   .cta-actions,
   .product-buttons {
-    @apply flex flex-wrap gap-3;
+    @apply flex gap-2 sm:gap-3;
   }
 
   .btn-blue,
@@ -259,16 +259,16 @@ img {
   .form-submit,
   .checkout-btn,
   .mobile-filter-btn {
-    @apply rounded-[10px] bg-[var(--color-blue)] px-5 py-3 text-[13px] font-bold text-white transition hover:bg-[var(--color-blue-dark)] sm:px-6;
+    @apply flex-1 rounded-[10px] bg-[var(--color-blue)] px-2 py-1.5 text-[9px] font-bold text-white transition hover:bg-[var(--color-blue-dark)] whitespace-nowrap overflow-hidden text-ellipsis sm:flex-none sm:min-w-[80px] sm:px-4 sm:py-2 sm:text-xs md:min-w-[100px] md:px-5 md:py-3 md:text-[13px];
   }
 
   .preview-btn.subtle,
   .buy-btn.subtle {
-    @apply border border-[var(--color-border)] bg-white text-[var(--color-text)] hover:border-[var(--color-blue)] hover:bg-[var(--color-blue-light)] hover:text-[var(--color-blue)];
+    @apply border border-[var(--color-border)] bg-white text-[var(--color-text)] hover:border-[var(--color-blue)] hover:bg-[var(--color-blue-light)] hover:text-[var(--color-blue)] whitespace-nowrap overflow-hidden text-ellipsis;
   }
 
   .btn-ghost {
-    @apply rounded-[10px] border border-white/15 px-5 py-3 text-[13px] font-semibold text-white/65 transition hover:border-white/40 hover:text-white sm:px-6;
+    @apply min-w-[60px] rounded-[10px] border border-white/15 px-3 py-1.5 text-[10px] font-semibold text-white/65 transition hover:border-white/40 hover:text-white sm:min-w-[80px] sm:px-4 sm:py-2 sm:text-xs md:min-w-[100px] md:px-5 md:py-3 md:text-[13px];
   }
 
   .btn-ghost.light {
@@ -393,7 +393,7 @@ img {
   }
 
   .preview-card {
-    @apply overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white transition hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)];
+    @apply overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white transition hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.07)] cursor-pointer;
   }
 
   .preview-image {
@@ -427,7 +427,7 @@ img {
   .see-all-btn,
   .btn-white,
   .btn-outline {
-    @apply rounded-[10px] px-5 py-3 text-[13px] font-bold transition sm:px-6;
+    @apply min-w-[60px] rounded-[10px] px-3 py-1.5 text-[10px] font-bold transition sm:min-w-[80px] sm:px-4 sm:py-2 sm:text-xs md:min-w-[100px] md:px-5 md:py-3 md:text-[13px];
   }
 
   .see-all-btn {
@@ -577,7 +577,7 @@ img {
   }
 
   .catalog-actions-row {
-    @apply flex flex-col gap-3 lg:flex-row lg:items-center;
+    @apply flex flex-col gap-2 sm:gap-3 sm:flex-row sm:items-center sm:justify-between lg:flex-row lg:items-center;
   }
 
   .search-input,
@@ -588,11 +588,11 @@ img {
   }
 
   .search-input {
-    @apply w-full lg:max-w-xs;
+    @apply w-full order-1 sm:order-1 lg:max-w-xs lg:order-2;
   }
 
   .catalog-sort {
-    @apply min-w-[180px];
+    @apply min-w-[180px] order-2 sm:order-3 lg:order-3;
   }
 
   .sort-select {
@@ -600,7 +600,7 @@ img {
   }
 
   .mobile-filter-btn {
-    @apply lg:hidden;
+    @apply order-4 sm:order-4 lg:order-4 lg:hidden;
   }
 
   .view-buttons {
@@ -616,7 +616,15 @@ img {
   }
 
   .view-switch {
-    @apply inline-flex rounded-[22px] border border-[var(--color-border)] bg-white p-1 shadow-[0_10px_30px_rgba(15,15,13,0.05)];
+    @apply flex rounded-[22px] border border-[var(--color-border)] bg-white p-1 shadow-[0_10px_30px_rgba(15,15,13,0.05)] order-3 sm:order-2 lg:order-5;
+  }
+  
+  .view-switch button {
+    @apply px-3 py-1.5 text-xs font-semibold rounded-[18px] transition text-[var(--color-text-3)] cursor-pointer;
+  }
+  
+  .view-switch button.active {
+    @apply bg-[var(--color-blue)] text-white;
   }
 
   .view-chip {
@@ -636,20 +644,20 @@ img {
   }
 
   .product-grid {
-    @apply grid grid-cols-2 gap-4 sm:grid-cols-2 xl:grid-cols-3;
+    @apply grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-2 xl:grid-cols-3;
   }
 
   .product-grid.list-mode {
-    @apply grid-cols-1;
+    @apply grid-cols-1 sm:grid-cols-1 md:grid-cols-1;
   }
 
   .product-card {
-    @apply relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white transition hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(0,0,0,0.07)];
+    @apply relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white transition hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(0,0,0,0.07)] cursor-pointer;
   }
 
   .product-grid.list-mode .product-card,
   .product-card.list-card {
-    @apply xl:grid xl:grid-cols-[280px_minmax(0,1fr)];
+    @apply grid grid-cols-1 sm:grid-cols-[200px_minmax(0,1fr)] md:grid-cols-[280px_minmax(0,1fr)];
   }
 
   .product-badges {
@@ -685,12 +693,12 @@ img {
   }
 
   .product-image {
-    @apply h-52 w-full object-cover sm:h-60;
+    @apply h-40 w-full object-cover sm:h-52 md:h-60;
   }
 
   .product-grid.list-mode .product-image,
   .product-card.list-card .product-image {
-    @apply h-full min-h-[280px];
+    @apply h-32 min-h-[120px] sm:h-48 sm:min-h-[200px] md:h-60 md:min-h-[280px];
   }
 
   .product-card-carousel-prev,
@@ -727,12 +735,12 @@ img {
   }
 
   .product-body {
-    @apply p-4 sm:p-5;
+    @apply p-3 sm:p-4 md:p-5;
   }
 
   .product-grid.list-mode .product-body,
   .product-card.list-card .product-body {
-    @apply flex flex-col gap-5 xl:grid xl:grid-cols-[minmax(0,1fr)_260px] xl:items-start;
+    @apply flex flex-col gap-3 sm:gap-4 md:gap-5 md:grid md:grid-cols-[minmax(0,1fr)_260px] md:items-start xl:grid xl:grid-cols-[minmax(0,1fr)_260px] xl:items-start;
   }
 
   .product-main {
@@ -740,23 +748,28 @@ img {
   }
 
   .product-category {
-    @apply text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--color-blue)];
+    @apply text-[7px] font-bold uppercase tracking-[0.18em] text-[var(--color-blue)] sm:text-[9px] md:text-[10px];
   }
 
   .product-name {
-    @apply mt-1 text-lg font-extrabold;
+    @apply mt-1 text-sm font-extrabold sm:text-base md:text-lg;
   }
 
   .product-dims {
-    @apply mt-1 text-[11px] text-[var(--color-text-3)];
+    @apply mt-0.5 text-[8px] text-[var(--color-text-3)] sm:text-[10px] md:text-[11px];
   }
 
   .product-summary {
-    @apply mt-3 text-sm leading-7 text-[var(--color-text-2)];
+    @apply hidden mt-2 text-xs leading-6 text-[var(--color-text-2)] sm:text-sm sm:leading-7;
+  }
+  
+  .product-grid.list-mode .product-summary,
+  .product-card.list-card .product-summary {
+    @apply block;
   }
 
   .stock-line {
-    @apply mt-3 text-xs font-semibold text-[var(--color-green)];
+    @apply mt-2 text-xs font-semibold text-[var(--color-green)] sm:mt-3;
   }
 
   .stock-line.low {
@@ -764,31 +777,35 @@ img {
   }
 
   .product-chips {
-    @apply mt-4 flex flex-wrap gap-2;
+    @apply mt-2 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2;
   }
 
   .chip {
-    @apply rounded-full bg-[var(--color-bg)] px-3 py-1 text-[10px] font-semibold text-[var(--color-text-2)];
+    @apply rounded-full bg-[var(--color-bg)] px-2 py-0.5 text-[9px] font-semibold text-[var(--color-text-2)] sm:px-3 sm:py-1 sm:text-[10px];
+  }
+
+  .color-strip {
+    @apply flex gap-1.5 px-3 pb-0.5 pt-2 sm:gap-2 sm:px-4 sm:pb-1 sm:pt-3;
+  }
+
+  .color-dot {
+    @apply h-4 w-4 rounded-md border border-black/5 sm:h-5 sm:w-5;
   }
 
   .product-foot {
-    @apply mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between;
-  }
-
-  .product-price {
-    @apply text-xl font-black tracking-[-0.02em];
+    @apply mt-3 flex flex-col gap-2 sm:mt-5 sm:gap-3 sm:flex-row sm:items-center sm:justify-between;
   }
 
   .product-side {
-    @apply flex flex-col gap-4 xl:sticky xl:top-6;
+    @apply flex flex-col gap-3 sm:gap-4 md:gap-4 xl:sticky xl:top-6;
   }
 
   .product-side-card {
-    @apply rounded-2xl bg-[var(--color-bg)] p-4;
+    @apply rounded-2xl bg-[var(--color-bg)] p-3 sm:p-4;
   }
 
   .product-side-item {
-    @apply flex items-start justify-between gap-4 border-b border-black/6 py-3 text-sm last:border-b-0 last:pb-0 first:pt-0;
+    @apply flex items-start justify-between gap-3 border-b border-black/6 py-2 text-xs sm:py-3 sm:text-sm sm:gap-4 last:border-b-0 last:pb-0 first:pt-0;
   }
 
   .product-side-item span {
@@ -929,7 +946,7 @@ img {
   }
 
   .form-group {
-    @apply mt-4 grid gap-2 text-sm font-semibold;
+    @apply flex flex-col gap-2 text-sm font-semibold;
   }
 
   .form-input {
@@ -1069,7 +1086,7 @@ img {
   }
 
   .product-modal-close {
-    @apply absolute right-4 top-4 z-10 text-3xl text-[var(--color-text-3)];
+    @apply absolute right-4 top-4 z-10 rounded-lg bg-[var(--color-blue)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--color-blue-dark)] sm:px-5 sm:py-2.5 sm:text-base;
   }
 
   .product-modal-grid {

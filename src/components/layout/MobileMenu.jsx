@@ -22,6 +22,8 @@ function MobileMenu({ open, onClose }) {
     '/catalog': 'nav_catalog',
     '/favorites': 'nav_favorites',
     '/about': 'nav_about',
+    '/laminat-haqida': 'nav_laminat_about',
+    '/laminat-texnologiyalari': 'nav_laminat_tech',
     '/contact': 'nav_contact',
     '/dashboard': 'nav_dashboard',
   }
@@ -52,7 +54,7 @@ function MobileMenu({ open, onClose }) {
 
           {mobileNavItems.map((item) => (
             <NavLink key={item.to} to={item.to} className={({ isActive }) => (isActive ? 'active' : '')} onClick={onClose}>
-              {t(navTranslationKeys[item.to], language)}
+              {navTranslationKeys[item.to] ? t(navTranslationKeys[item.to], language) : item.label}
             </NavLink>
           ))}
 

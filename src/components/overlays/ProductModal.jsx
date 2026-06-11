@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import { formatPrice } from '../../data/siteData'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useLanguage } from '../../context/LanguageContext'
+import { t } from '../../data/translations'
 
 function ProductModal({ product, favorites, onClose, onToggleFavorite, onAddToCart }) {
+  const { language } = useLanguage()
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
   if (!product) return null
@@ -26,7 +29,7 @@ function ProductModal({ product, favorites, onClose, onToggleFavorite, onAddToCa
     <div className="product-modal open">
       <div className="product-modal-card">
         <button type="button" className="product-modal-close" onClick={onClose}>
-          ×
+          {t('modal_close', language)}
         </button>
 
         <div className="product-modal-grid">

@@ -16,6 +16,8 @@ function Header({ cartCount, favoritesCount, onOpenCart, onToggleMobileMenu }) {
     '/catalog': 'nav_catalog',
     '/favorites': 'nav_favorites',
     '/about': 'nav_about',
+    '/laminat-haqida': 'nav_laminat_about',
+    '/laminat-texnologiyalari': 'nav_laminat_tech',
     '/contact': 'nav_contact',
   }
 
@@ -23,14 +25,14 @@ function Header({ cartCount, favoritesCount, onOpenCart, onToggleMobileMenu }) {
     <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-white/8 bg-[var(--color-black)]">
       <div className="mx-auto flex h-full max-w-[1600px] items-center px-4 md:px-10">
         <Link to="/" className="mr-auto flex items-center gap-3">
-          <img src={brandAssets.logo} alt="Laminor" className="h-8 w-8 rounded-lg object-cover" />
-          <span className="text-sm font-extrabold uppercase tracking-[0.22em] text-white">LAMINOR</span>
+          <img src={brandAssets.logo} alt="Laminor" className="h-10 w-10 rounded-lg object-cover" />
+          <span className="hidden text-sm font-extrabold uppercase tracking-[0.22em] text-white sm:inline">LAMINOR</span>
         </Link>
 
         <nav className="hidden h-full md:flex">
           {primaryNavItems.map((item) => (
             <NavLink key={item.to} to={item.to} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              {t(navTranslationKeys[item.to], language)}
+              {navTranslationKeys[item.to] ? t(navTranslationKeys[item.to], language) : item.label}
             </NavLink>
           ))}
         </nav>

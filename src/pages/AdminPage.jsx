@@ -428,6 +428,7 @@ function AdminPage() {
   const [categoryFilter, setCategoryFilter] = useState('All')
   const [sortKey, setSortKey] = useState('name')
   const [page, setPage] = useState(1)
+  const [showPrice, setShowPrice] = useState(true)
   const [productForm, setProductForm] = useState({
     name: '',
     category: 'Classic',
@@ -907,6 +908,7 @@ function AdminPage() {
                       </select>
                       <button onClick={() => setSortKey(sortKey === 'name' ? 'price' : sortKey === 'price' ? 'stock' : 'name')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-bold dark:border-white/10"><ChevronsUpDown size={16} /> Sort: {sortKey}</button>
                       <button onClick={() => setCategoryFilter('All')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-bold dark:border-white/10"><Filter size={16} /> Reset</button>
+                      <button onClick={() => setShowPrice(!showPrice)} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-bold dark:border-white/10">{showPrice ? 'Hide prices' : 'Show prices'}</button>
                     </div>
                   </div>
                   {selectedRows.length > 0 && (
@@ -935,7 +937,7 @@ function AdminPage() {
                           <td className="px-5 py-4"><input type="checkbox" checked={selectedRows.includes(product.id)} onChange={() => setSelectedRows((rows) => rows.includes(product.id) ? rows.filter((id) => id !== product.id) : [...rows, product.id])} /></td>
                           <td className="px-5 py-4"><div className="flex items-center gap-3"><img src={product.image} alt={product.name} className="h-12 w-12 rounded-xl object-cover" /><div><p className="font-black">{product.name}</p><p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{product.dims}</p></div></div></td>
                           <td className="px-5 py-4 text-sm font-bold">{product.category}</td>
-                          <td className="px-5 py-4 text-sm font-bold">{formatPrice(product.price)}</td>
+                          <td className="px-5 py-4 text-sm font-bold">{showPrice ? formatPrice(product.price) : '—'}</td>
                           <td className="px-5 py-4"><span className={cn('rounded-full px-3 py-1 text-xs font-black', product.stock <= 10 ? 'bg-amber-500/10 text-amber-600' : 'bg-emerald-500/10 text-emerald-600')}>{product.stock} units</span></td>
                           <td className="px-5 py-4"><span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-black uppercase text-slate-600 dark:bg-white/10 dark:text-slate-300">{product.badge || 'live'}</span></td>
                           <td className="px-5 py-4"><div className="flex justify-end gap-2"><button onClick={() => editProduct(product)} className="rounded-xl border border-slate-200 p-2 text-slate-500 transition hover:border-emerald-500 hover:text-emerald-600 dark:border-white/10"><Edit3 size={16} /></button><button onClick={() => setDeleteTarget({ section: 'products', id: product.id })} className="rounded-xl border border-slate-200 p-2 text-slate-500 transition hover:border-rose-500 hover:text-rose-600 dark:border-white/10"><Trash2 size={16} /></button><button onClick={() => setToast(product.summary || product.name)} className="rounded-xl border border-slate-200 p-2 text-slate-500 transition hover:border-slate-400 dark:border-white/10"><MoreHorizontal size={16} /></button></div></td>

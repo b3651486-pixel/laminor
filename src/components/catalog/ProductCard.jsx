@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { badgeLabel, badgeMap, formatPrice } from '../../data/siteData'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
-function ProductCard({ product, listMode, favorites, onToggleFavorite, onOpenDetails, onAddToCart }) {
+function ProductCard({ product, listMode, favorites, onToggleFavorite, onOpenDetails, onAddToCart, showPrice = true }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
   const images = product.images && product.images.length > 0 ? product.images : [product.image]
@@ -19,12 +19,26 @@ function ProductCard({ product, listMode, favorites, onToggleFavorite, onOpenDet
   }
 
   return (
-    <article className={`product-card ${listMode ? 'list-card' : ''}`}>
+    <article 
+      className={`product-card ${listMode ? 'list-card' : ''}`}
+      role="button"
+      tabIndex={0}
+      onClick={() => onOpenDetails(product)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          onOpenDetails(product)
+        }
+      }}
+    >
       <div className="product-badges">
         <span className={`badge ${badgeMap[product.badge]}`}>{badgeLabel[product.badge]}</span>
       </div>
 
-      <button type="button" className="favorite-btn" onClick={() => onToggleFavorite(product.id)}>
+      <button type="button" className="favorite-btn" onClick={(e) => {
+        e.stopPropagation()
+        onToggleFavorite(product.id)
+      }}>
         {favorites.includes(product.id) ? '♥' : '♡'}
       </button>
 
@@ -36,7 +50,10 @@ function ProductCard({ product, listMode, favorites, onToggleFavorite, onOpenDet
             <button 
               type="button" 
               className="product-card-carousel-prev"
-              onClick={goToPrevious}
+              onClick={(e) => {
+                e.stopPropagation()
+                goToPrevious(e)
+              }}
               aria-label="Previous image"
             >
               <ChevronLeft size={16} />
@@ -44,7 +61,10 @@ function ProductCard({ product, listMode, favorites, onToggleFavorite, onOpenDet
             <button 
               type="button" 
               className="product-card-carousel-next"
-              onClick={goToNext}
+              onClick={(e) => {
+                e.stopPropagation()
+                goToNext(e)
+              }}
               aria-label="Next image"
             >
               <ChevronRight size={16} />
@@ -109,27 +129,39 @@ function ProductCard({ product, listMode, favorites, onToggleFavorite, onOpenDet
               </div>
               <div className="product-side-item">
                 <span>Narx</span>
-                <strong>{formatPrice(product.price)}</strong>
+                {showPrice ? <strong>{formatPrice(product.price)}</strong> : <strong>—</strong>}
               </div>
             </div>
 
             <div className="product-buttons product-buttons-vertical">
-              <button type="button" className="buy-btn subtle" onClick={() => onOpenDetails(product)}>
+              <button type="button" className="buy-btn subtle" onClick={(e) => {
+                e.stopPropagation()
+                onOpenDetails(product)
+              }}>
                 Tafsilot
               </button>
-              <button type="button" className="buy-btn" onClick={() => onAddToCart(product)}>
+              <button type="button" className="buy-btn" onClick={(e) => {
+                e.stopPropagation()
+                onAddToCart(product)
+              }}>
                 Savatga qo'shish
               </button>
             </div>
           </div>
         ) : (
           <div className="product-foot">
-            <div className="product-price">{formatPrice(product.price)}</div>
+            {showPrice && <div className="product-price">{formatPrice(product.price)}</div>}
             <div className="product-buttons">
-              <button type="button" className="buy-btn subtle" onClick={() => onOpenDetails(product)}>
+              <button type="button" className="buy-btn subtle" onClick={(e) => {
+                e.stopPropagation()
+                onOpenDetails(product)
+              }}>
                 Tafsilot
               </button>
-              <button type="button" className="buy-btn" onClick={() => onAddToCart(product)}>
+              <button type="button" className="buy-btn" onClick={(e) => {
+                e.stopPropagation()
+                onAddToCart(product)
+              }}>
                 Sotib olish
               </button>
             </div>

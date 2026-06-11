@@ -27,6 +27,8 @@ export const primaryNavItems = [
   { to: '/catalog', label: 'Katalog' },
   { to: '/favorites', label: 'Saqlanganlar' },
   { to: '/about', label: 'Biz haqimizda' },
+  { to: '/laminat-haqida', label: 'Laminat Haqida' },
+  { to: '/laminat-texnologiyalari', label: 'Texnologiyalar' },
   { to: '/contact', label: 'Aloqa' },
 ]
 
@@ -346,3 +348,232 @@ export const contactGoals = [
 ]
 
 export const formatPrice = (price) => `${price.toLocaleString('ru-RU')} so'm`
+
+export const aboutLaminate = {
+  uz: {
+    title: 'Laminat nima?',
+    description: 'Laminat - bu shaxmatni zamonaviy va amaliy pol qoplamasidir. U g\'ov xonalarda, ofislarda va savdo markazlarida keng foydalaniladihi polga almashtiriladi.',
+    sections: [
+      {
+        title: 'Laminatning tuzilishi',
+        content: 'Laminat bir nechta qatlamlardan iborat: asosiy HDF plita, dekorativ qog\'oz va yuqori qatlamda shufffuzi olmashni namoy qiladi. Yuqori "`qat`" overlay flenka korinishi va mustahkamligini beradi.'
+      },
+      {
+        title: 'Afzalliklari',
+        content: [
+          '✓ Yuqori mustahkamlik - har kuni foydalanishga bardosh beradi',
+          '✓ Oson qoralash - xona tozalash uchun sodda',
+          '✓ Estetik ko\'rinish - haqiqiy yog\'och kabi ko\'rinadi',
+          '✓ Arzon narx - tabiiy yog\'ochdan kamroq',
+          '✓ Oson o\'rnatish - maxsus kichik blokirovka sistemalari',
+          '✓ Uzun muddatli barqarorlik - 10-15 yil va undan ko\'p'
+        ]
+      },
+      {
+        title: 'Foydalanish joylari',
+        content: [
+          '• Yashash xonalari',
+          '• Oshxonalar',
+          '• Ofislar',
+          '• Do\'konlar',
+          '• Kafelar va restoranlar',
+          '• Mehmonxonalar'
+        ]
+      }
+    ]
+  },
+  ru: {
+    title: 'Что такое ламинат?',
+    description: 'Ламинат - это современное и практичное напольное покрытие, которое широко используется в жилых помещениях, офисах и торговых центрах как доступная альтернатива натуральному дереву.',
+    sections: [
+      {
+        title: 'Структура ламината',
+        content: 'Ламинат состоит из нескольких слоев: основная плита HDF, декоративная бумага с рисунком и верхний защитный слой overlay. Верхний слой обеспечивает внешний вид и прочность покрытия.'
+      },
+      {
+        title: 'Преимущества',
+        content: [
+          '✓ Высокая прочность - выдерживает ежедневные нагрузки',
+          '✓ Легкость в уходе - простая уборка помещения',
+          '✓ Эстетичный внешний вид - выглядит как натуральное дерево',
+          '✓ Доступная цена - дешевле натурального дерева',
+          '✓ Легкая установка - специальные замковые системы',
+          '✓ Долговечность - служит 10-15 лет и более'
+        ]
+      },
+      {
+        title: 'Места применения',
+        content: [
+          '• Жилые комнаты',
+          '• Кухни',
+          '• Офисы',
+          '• Магазины',
+          '• Кафе и рестораны',
+          '• Гостиницы'
+        ]
+      }
+    ]
+  }
+}
+
+export const laminateTechnologies = [
+  {
+    id: 'green-core',
+    titleUz: 'Green Core Texnologiyasi',
+    titleRu: 'Технология Green Core',
+    descriptionUz: 'Влагостойкая HDF-плита намликка чидамли ва узун muddatli barqarorlik',
+    descriptionRu: 'Влагостойкая HDF-плита. Снижает риск разбухания пола, защищает замковую систему',
+    benefits: [
+      {
+        titleUz: 'Повышенная влагостойкость',
+        titleRu: 'Повышенная влагостойкость',
+        descriptionUz: 'Махсус қўшимча модда бўлган HDF-плита намдан сустроқ сўрилади',
+        descriptionRu: 'Благодаря специальным добавкам HDF-плита медленнее впитывает влагу'
+      },
+      {
+        titleUz: 'Шаклини сақлаш',
+        titleRu: 'Сохраняет свою форму',
+        descriptionUz: 'Намда ўзгариши вақтида деформация хатари анча паст',
+        descriptionRu: 'Вероятность деформации при изменении уровня влажности значительно ниже'
+      },
+      {
+        titleUz: 'Барқарор қулфли система',
+        titleRu: 'Более долговечная замковая система',
+        descriptionUz: 'Намнинг таъсири камайгани сабабли қулф уйғунлиги хатари камайади',
+        descriptionRu: 'За счёт уменьшенного воздействия влаги снижается риск расшатывания замков'
+      }
+    ]
+  },
+  {
+    id: 'overlay',
+    titleUz: 'Overlay (Оверлей) Плеңкасы',
+    titleRu: 'Плёнка Overlay (Оверлей)',
+    descriptionUz: 'Юқори ќўводи ўзаро таъсир кўрсатувчи ҳимояланадиган қватлар',
+    descriptionRu: 'Самый верхний, прозрачный защитный слой ламината',
+    benefits: [
+      {
+        titleUz: 'Ишлаш ҳимояси',
+        titleRu: 'Защита от износа',
+        descriptionUz: 'Карам ва қириллиғидан ҳимояланиш',
+        descriptionRu: 'Ударопрочность и устойчивость к истиранию'
+      }
+    ],
+    acClasses: [
+      {
+        class: 'AC3',
+        designation: '31 класс',
+        wearResistance: '< 2000 / обр.',
+        apartmentLife: '3-5 лет',
+        officeLife: '1-2 лет'
+      },
+      {
+        class: 'AC4',
+        designation: '32 класс',
+        wearResistance: '< 4000 / обр.',
+        apartmentLife: '7-10 лет',
+        officeLife: '5-7 лет'
+      },
+      {
+        class: 'AC5',
+        designation: '33 класс',
+        wearResistance: '< 6500 / обр.',
+        apartmentLife: '10-15 лет',
+        officeLife: '7-10 лет'
+      }
+    ]
+  },
+  {
+    id: 'eir-surface',
+    titleUz: 'EIR Surface (Embossed In Register)',
+    titleRu: 'EIR Surface (Embossed In Register)',
+    descriptionUz: 'Юзадаги рельеф таъмирлашдан ўтувчи шаклдаги ёғоч тавсифи',
+    descriptionRu: 'Современная технология производства ламината с точным совпадением рельефа и рисунка',
+    benefits: [
+      {
+        titleUz: 'Ҳақиқий ёғочни кўриниши',
+        titleRu: 'Максимально реалистичный внешний вид натурального дерева',
+        descriptionUz: 'Толалар, сучкилар ва текстура аёра кўринишида ҳам туйилади',
+        descriptionRu: 'Волокна, сучки и текстура видны и ощущаются при прикосновении'
+      },
+      {
+        titleUz: 'Премиум кўриниш',
+        titleRu: 'Премиальный внешний вид',
+        descriptionUz: 'Оддий ламинатга нисбатан анча қимматли ва табиий кўринади',
+        descriptionRu: 'По сравнению с обычным ламинатом выглядит значительно более дорого'
+      },
+      {
+        titleUz: 'Тактил таъсир',
+        titleRu: 'Тактильный эффект',
+        descriptionUz: 'Пол орасида юрганда чинакий ёғоч пол туйғусини вояга етади',
+        descriptionRu: 'При ходьбе создаётся ощущение настоящего деревянного покрытия'
+      },
+      {
+        titleUz: 'Чинорчи қириллик камариш',
+        titleRu: 'Меньшая заметность мелких царапин',
+        descriptionUz: 'Рельефли юза сабабли жарохатлар сотиқ пиллари кам кўринади',
+        descriptionRu: 'Мелкие повреждения менее заметны благодаря рельефной поверхности'
+      }
+    ]
+  },
+  {
+    id: 'uniclic',
+    titleUz: 'Uniclic Замковая Система',
+    titleRu: 'Uniclic Замковая система',
+    descriptionUz: 'Бельгиялик Unilin ширкати томонидан ишлаб чиқилган ишончли қулфли система',
+    descriptionRu: 'Запатентованная замковая система бельгийской компании Unilin',
+    benefits: [
+      {
+        titleUz: 'Тез ҳамда мустаҳкам уйғуни',
+        titleRu: 'Быстрое и прочное соединение',
+        descriptionUz: 'Панеллари бир щелчком жамбас қилиш мумкин бўлади, чўлини керак емас',
+        descriptionRu: 'Панели соединяются одним щелчком без использования клея'
+      },
+      {
+        titleUz: 'Намликка чидамлы уйғунликлар',
+        titleRu: 'Влагостойкость стыков',
+        descriptionUz: 'Қўллаш жойлари намдан ҳимояланади',
+        descriptionRu: 'Стыки обеспечивают влагостойкость'
+      },
+      {
+        titleUz: 'Ўз қўллари билан қўллаш мумкин',
+        titleRu: 'Укладка своими руками',
+        descriptionUz: 'Махсус кўригилардан фойдаланиб дастабандча қўллаш мумкин',
+        descriptionRu: 'Возможность укладки без специалистов'
+      }
+    ]
+  },
+  {
+    id: 'hdf-density',
+    titleUz: 'ХДФ (HDF) Плотность',
+    titleRu: 'ХДФ (HDF, High Density Fiberboard)',
+    descriptionUz: 'Ламинат плотлиги - бу HDF плитасининг физик хусусияти (кг/м³)',
+    descriptionRu: 'Плотность ламината - физическая характеристика плиты-основы (кг/м³)',
+    densityRanges: [
+      {
+        minDensity: 830,
+        maxDensity: 1000,
+        unit: 'кг/м³'
+      }
+    ],
+    benefits: [
+      {
+        titleUz: 'Қулфларнинг мустаҳкамлиги',
+        titleRu: 'Прочность замков',
+        descriptionUz: 'Юқори плотлик замоклар йўйилишинга ҳам тўл сабаб бўлади, жарохатлар узун муддат давом этади',
+        descriptionRu: 'Высокая плотность предотвращает расшатывание замков и появление скрипов'
+      },
+      {
+        titleUz: 'Жиддий таъсирга чидамлилик',
+        titleRu: 'Ударопрочность',
+        descriptionUz: 'Плотли ламинат оғур нарсалар тушиши, мебель ойоқлари, каблук урилишиларини чидайди',
+        descriptionRu: 'Плотный ламинат выдерживает падение тяжелых предметов без вмятин'
+      },
+      {
+        titleUz: 'Намликка чидамлилик',
+        titleRu: 'Влагостойкость',
+        descriptionUz: 'Плотлик ортса, сўрдириш камайади, ошов ёки суви тушиши вақтида ишончли ҳимояланади',
+        descriptionRu: 'Чем плотнее плита, тем медленнее впитывает воду и меньше разбухает'
+      }
+    ]
+  }
+]

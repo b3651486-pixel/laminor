@@ -58,7 +58,7 @@ function ContactPage({ contactForm, contactStatus, onContactChange, onContactGoa
 
           <div className="form-grid">
             <label className="form-group">
-              <span>{t('contact_form_name', language)} *</span>
+              <span>{t('contact_form_name', language)} * <span className="text-[var(--color-text-3)] text-sm">{t('contact_form_required', language)}</span></span>
               <input
                 name="name"
                 value={contactForm.name}
@@ -68,7 +68,7 @@ function ContactPage({ contactForm, contactStatus, onContactChange, onContactGoa
               />
             </label>
             <label className="form-group">
-              <span>{t('contact_form_phone', language)} *</span>
+              <span>{t('contact_form_phone', language)} * <span className="text-[var(--color-text-3)] text-sm">{t('contact_form_required', language)}</span></span>
               <input
                 name="phone"
                 value={contactForm.phone}
@@ -80,7 +80,7 @@ function ContactPage({ contactForm, contactStatus, onContactChange, onContactGoa
           </div>
 
           <label className="form-group">
-            <span>{t('contact_form_email', language)}</span>
+            <span>{t('contact_form_email', language)} <span className="text-[var(--color-text-3)] text-sm">{t('contact_form_optional', language)}</span></span>
             <input
               name="email"
               value={contactForm.email}

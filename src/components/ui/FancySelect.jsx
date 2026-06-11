@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 
 function FancySelect({ value, onChange, options, placeholder, className = '' }) {
   const [open, setOpen] = useState(false)
@@ -21,7 +22,7 @@ function FancySelect({ value, onChange, options, placeholder, className = '' }) 
     <div ref={rootRef} className={`fancy-select ${className}`}>
       <button type="button" className={`fancy-select-trigger ${open ? 'open' : ''}`} onClick={() => setOpen((prev) => !prev)}>
         <span>{selected?.label || placeholder}</span>
-        <span className="fancy-select-arrow">{open ? '−' : '+'}</span>
+        <ChevronDown size={20} className={`fancy-select-arrow transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (

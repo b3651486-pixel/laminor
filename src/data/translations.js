@@ -5,11 +5,16 @@ export const translations = {
     nav_favorites: 'Favorites',
     nav_dashboard: 'Dashboard',
     nav_about: 'About',
+    nav_laminat_about: 'Laminate Info',
+    nav_laminat_tech: 'Technologies',
     nav_contact: 'Contact',
     nav_home: 'Home',
     nav_cart: 'Cart',
     nav_profile: 'Profile',
     nav_login: 'Login',
+    
+    // Modal
+    modal_close: 'Close',
 
     // Hero
     hero_badge: 'Premium flooring',
@@ -136,6 +141,8 @@ export const translations = {
     contact_hours_sun_time: 'Closed',
     contact_form_title: 'Send a message',
     contact_form_subtitle: 'Fill out the form and we will contact you soon.',
+    contact_form_required: '(Required)',
+    contact_form_optional: '(Optional)',
     contact_form_name: 'Name',
     contact_form_name_placeholder: 'Your name',
     contact_form_phone: 'Phone',
@@ -226,6 +233,69 @@ export const translations = {
     admin_messages: 'Messages',
     admin_settings: 'Settings',
 
+    // Laminate Info
+    laminate_pill: 'About Laminate',
+    laminate_main_title: 'Understanding Laminate Technology',
+    laminate_main_subtitle: 'Learn about the technologies and features that make Laminor premium laminate the best choice for your home.',
+    laminate_benefits_title: 'Key Benefits',
+    laminate_classes_title: 'Laminate Classes (AC)',
+    laminate_class_column: 'Class',
+    laminate_wear_column: 'Wear Resistance',
+    laminate_apartment_column: 'Apartment Lifespan',
+    laminate_office_column: 'Office Lifespan',
+
+    // Green Core
+    laminate_greencore_title: 'Green Core Technology',
+    laminate_greencore_desc: 'Laminor laminate with Green Core technology uses moisture-resistant HDF board. This reduces the risk of floor swelling, protects the lock system from moisture, and extends the service life of the flooring.',
+    laminate_greencore_benefit1_heading: 'Increased Moisture Resistance',
+    laminate_greencore_benefit1_text: 'Thanks to special additives, HDF board absorbs moisture more slowly. The risk of floor swelling during wet cleaning or water spills is significantly reduced.',
+    laminate_greencore_benefit2_heading: 'Maintains Shape',
+    laminate_greencore_benefit2_text: 'The probability of deformation when humidity levels change is significantly lower.',
+    laminate_greencore_benefit3_heading: 'More Durable Lock System',
+    laminate_greencore_benefit3_text: 'By reducing moisture exposure, the risk of lock connections loosening and damage is reduced.',
+
+    // Overlay Film
+    laminate_overlay_title: 'Overlay Film (Protective Layer)',
+    laminate_overlay_desc: 'An overlay film is the topmost, transparent protective layer of laminate flooring applied over the decorative paper with wood grain pattern.',
+    laminate_ac3_wear: '< 2000 cycles',
+    laminate_ac3_apartment: '3-5 years',
+    laminate_ac3_office: '1-2 years',
+    laminate_ac4_wear: '< 4000 cycles',
+    laminate_ac4_apartment: '7-10 years',
+    laminate_ac4_office: '5-7 years',
+    laminate_ac5_wear: '< 6500 cycles',
+    laminate_ac5_apartment: '10-15 years',
+    laminate_ac5_office: '7-10 years',
+    laminate_overlay_conclusion: 'The higher the AC rating, the higher the laminate\'s resistance to wear, scratches, and daily stress. Therefore, AC5 (33 class) laminate is considered the optimal choice for high-traffic areas.',
+
+    // EIR Surface
+    laminate_eir_title: 'EIR Surface Technology',
+    laminate_eir_desc: 'EIR Surface (Embossed In Register) is a modern laminate production technology where the surface texture (depressions and protrusions) precisely matches the wood grain pattern on the decorative layer.',
+    laminate_eir_benefit1_heading: 'Maximum Realistic Natural Wood Appearance',
+    laminate_eir_benefit1_text: 'Wood fibers, knots, and texture are not only visible but also felt when touched.',
+    laminate_eir_benefit2_heading: 'Premium Look and Feel',
+    laminate_eir_benefit2_text: 'Compared to standard laminate, it looks significantly more expensive and natural.',
+    laminate_eir_benefit3_heading: 'Perfect Texture and Pattern Match',
+    laminate_eir_benefit3_text: 'Every depression and protrusion on the surface corresponds exactly to the wood grain pattern.',
+    laminate_eir_benefit4_heading: 'Tactile Experience',
+    laminate_eir_benefit4_text: 'Walking on the floor and touching it creates the feeling of real wooden flooring.',
+    laminate_eir_benefit5_heading: 'Less Visible Minor Scratches',
+    laminate_eir_benefit5_text: 'Thanks to the textured surface, minor damage and scratches are less noticeable than on smooth laminate.',
+
+    // Uniclic
+    laminate_uniclic_title: 'Uniclic Lock System',
+    laminate_uniclic_desc: 'Uniclic is one of the most reliable patented lock systems for laminate, developed by Belgian company Unilin. It allows quick and secure connection of panels with a single click without glue, ensuring water-tight joints and enabling easy installation.',
+
+    // HDF
+    laminate_hdf_title: 'HDF Density',
+    laminate_hdf_desc: 'HDF (High Density Fiberboard) density is the physical characteristic of the base board that shows how much one cubic meter of compressed wood fiber weighs (measured in kg/m³). This indicator is the main factor determining floor reliability, durability, and resistance to external impacts.',
+    laminate_hdf_benefit1_heading: 'Lock Strength',
+    laminate_hdf_benefit1_text: 'High density prevents lock connections from loosening and breaking, making joints reliable and eliminating floor squeaks.',
+    laminate_hdf_benefit2_heading: 'Impact Resistance',
+    laminate_hdf_benefit2_text: 'Dense laminate easily withstands falling heavy objects, furniture legs, or heel impacts without leaving indentations.',
+    laminate_hdf_benefit3_heading: 'Moisture Resistance',
+    laminate_hdf_benefit3_text: 'The denser the board, the fewer pores it has, so the material absorbs water much more slowly and swells less during wet cleaning or water spills.',
+
     // Menu
     menu_admin_manage: 'Manage products',
     menu_logout: 'Logout',
@@ -236,19 +306,24 @@ export const translations = {
     nav_favorites: 'Saqlanganlar',
     nav_dashboard: 'Dashboard',
     nav_about: 'Biz haqimizda',
+    nav_laminat_about: 'Laminat Haqida',
+    nav_laminat_tech: 'Laminat Texnologiya',
     nav_contact: 'Aloqa',
     nav_home: 'Bosh sahifa',
     nav_cart: 'Savat',
     nav_profile: 'Profil',
     nav_login: 'Kirish',
+    
+    // Modal
+    modal_close: 'Yopish',
 
     // Hero
     hero_badge: 'Premium sifatli pol qoplamalari',
     hero_title_1: 'LAMINOR.UZ —',
     hero_title_2: 'Laminor premiyum',
-    hero_title_3: 'lamuat O\'zbekistonda',
+    hero_title_3: 'laminat O\'zbekistonda',
     hero_tagline: 'Yangi avlod pol qoplamalari',
-    hero_description: 'Premium nam chidamli lamuat 33 sinfi EIR sinhron texnologiyasi bilan. HDF plitasining nomukobil mustahkamligini va tabiiy yog\'och estetikasini birlashtirib zamonaviy interyers uchun O\'zbekiston uchun yaratilgan.',
+    hero_description: 'Premium nam chidamli laminat 33 sinfi EIR sinhron texnologiyasi bilan. HDF plitasining nomukobil mustahkamligini va tabiiy yog\'och estetikasini birlashtirib zamonaviy interyers uchun O\'zbekiston uchun yaratilgan.',
     hero_btn_catalog: 'Katalogni ko\'rish',
     hero_btn_about: 'Biz haqimizda',
     hero_stat_1: '13+',
@@ -367,6 +442,8 @@ export const translations = {
     contact_hours_sun_time: 'Dam olish kuni',
     contact_form_title: 'Xabar yuborish',
     contact_form_subtitle: 'Formani to\'ldiring va biz tez orada siz bilan bog\'lanamiz.',
+    contact_form_required: '(majburiy)',
+    contact_form_optional: '(ixtiyoriy)',
     contact_form_name: 'Ism',
     contact_form_name_placeholder: 'Ismingiz',
     contact_form_phone: 'Telefon',
@@ -457,6 +534,69 @@ export const translations = {
     admin_messages: 'Xabarlar',
     admin_settings: 'Sozlamalar',
 
+    // Laminate Info
+    laminate_pill: 'Laminat haqida',
+    laminate_main_title: 'Laminat texnologiyasini tushunish',
+    laminate_main_subtitle: 'Laminor premium laminatini sizning uyingiz uchun eng yaxshi tanlov qiluvchi texnologiyalar va xususiyatlar haqida bilib oling.',
+    laminate_benefits_title: 'Asosiy afzaliklari',
+    laminate_classes_title: 'Laminat sinflari (AC)',
+    laminate_class_column: 'Sinf',
+    laminate_wear_column: 'Astarlanish mustahkamligi',
+    laminate_apartment_column: 'Apartament davomiylik',
+    laminate_office_column: 'Ofis davomiylik',
+
+    // Green Core
+    laminate_greencore_title: 'Green Core texnologiyasi',
+    laminate_greencore_desc: 'Green Core texnologiyasi bilan Laminor laminati nam chidamli HDF plitasini ishlatadi. Bu pol bumsirashning xavfini kamaytiradi, qulflovchi tizimni namlik ta\'siridan himoyalaydi va pol qoplami xizmat muddatini uzaytiradi.',
+    laminate_greencore_benefit1_heading: 'Yuksaltirilgan nam chidamlilik',
+    laminate_greencore_benefit1_text: 'Maxsus qo\'shimchalar tufayli HDF plitasi namlikni sekinroq so\'radl. Yangil tozalash yoki suv toshib qo\'yganda pol bumsirashning xavfi sezilarli darajada kamayadi.',
+    laminate_greencore_benefit2_heading: 'Shakl saqlaydi',
+    laminate_greencore_benefit2_text: 'Namlik darajasi o\'zgarganida deformatsiya bo\'lish ehtimoli ancha past.',
+    laminate_greencore_benefit3_heading: 'Davomiy qulflovchi tizim',
+    laminate_greencore_benefit3_text: 'Namlik ta\'sirini kamaytirish tufayli qulflovchi ulanishlarning bo\'linishi va shikastlanishining xavfi kamayadi.',
+
+    // Overlay Film
+    laminate_overlay_title: 'Overlay plyonkasi (himoya qatlamı)',
+    laminate_overlay_desc: 'Overlay plyonkasi - bu laminat pol qoplamisining eng yuqori, shaffof himoya qatlamı boʻlib, chorak shakl bilan dekoratif qoʻgga qoʻyiladi.',
+    laminate_ac3_wear: '< 2000 tsikl',
+    laminate_ac3_apartment: '3-5 yil',
+    laminate_ac3_office: '1-2 yil',
+    laminate_ac4_wear: '< 4000 tsikl',
+    laminate_ac4_apartment: '7-10 yil',
+    laminate_ac4_office: '5-7 yil',
+    laminate_ac5_wear: '< 6500 tsikl',
+    laminate_ac5_apartment: '10-15 yil',
+    laminate_ac5_office: '7-10 yil',
+    laminate_overlay_conclusion: 'AC reytingi qancha yuqori bo\'lsa, laminat ijindamisning, tirachalarning va kundalik yüklar qarshi chidamli bo\'ladi. Shuning uchun AC5 (33-sinf) laminat yuqori trafikli joylari uchun optimal tanlov hisoblanadi.',
+
+    // EIR Surface
+    laminate_eir_title: 'EIR Surface texnologiyasi',
+    laminate_eir_desc: 'EIR Surface (Embossed In Register) - bu sirtning relʼefі (chuqurliklari va chiqintilari) dekoratif qatlamдagi yog\'och tolalari naqshiga aniq moslikda joylashgan zamonaviy laminat ishlab chiqarish texnologiyasi.',
+    laminate_eir_benefit1_heading: 'Maksimal haqiqiy tabiiy yog\'och koʻrinishi',
+    laminate_eir_benefit1_text: 'Yog\'och tolalari, tugunlari va teksturasi faqat koʻrinmay, balki teginganida ham seziladi.',
+    laminate_eir_benefit2_heading: 'Premium koʻrinish va tuyguси',
+    laminate_eir_benefit2_text: 'Oddiy laminatga taqqoslaganda, sezilarli darajada qimmatroq va tabiiy koʻrinishga ega.',
+    laminate_eir_benefit3_heading: 'Toʻla relʼef va naqsh mosligi',
+    laminate_eir_benefit3_text: 'Sirtdagi har bir chuqurlик va chiqintilari yog\'och naqshi elemetlariga aniq mos keladi.',
+    laminate_eir_benefit4_heading: 'Taktil effekti',
+    laminate_eir_benefit4_text: 'Pol boʻylab yurishda va teginishda haqiqiy yog\'och pol qoplamisining tuyguси hosil boʻladi.',
+    laminate_eir_benefit5_heading: 'Kichik tirachalar kam koʻrinadi',
+    laminate_eir_benefit5_text: 'Relʼefli sirt tufayli kichik zararlar va tirachalar silliq laminatga taqqoslaganda kamroq koʻrinadi.',
+
+    // Uniclic
+    laminate_uniclic_title: 'Uniclic qulflovchi tizimi',
+    laminate_uniclic_desc: 'Uniclic - bu laminat uchun eng ishonchli patentlangan qulflovchi tizimlardan biri boʻlib, belgiyalik Unilin kompaniyasi tomonidan ishlab chiqilgan. U panellarni bir shertinsh bilan tezda va mustahkam ulantirishga imkon beradi, gluysiz, suv oʻtmaydigan birlashishlarni ta\'minlaydi va oʻz qo\'lida o\'rnatishga imkon beradi.',
+
+    // HDF
+    laminate_hdf_title: 'HDF zichlig\'i',
+    laminate_hdf_desc: 'HDF (High Density Fiberboard) zichlig\'i - bu asos plitasining fizik xarakteristikasi boʻlib, bitta kubometr siqilgan yog\'och tolasining ogirligini koʻrsatadi (kg/m³ da o\'lchanadi). Bu koʻrsatgich pol ishonchliligini, davomiyligini va tashqi ta\'sirlarga qarshi chidamliligini aniqlovchi asosiy omildir.',
+    laminate_hdf_benefit1_heading: 'Qulflovchi mustahkamligi',
+    laminate_hdf_benefit1_text: 'Yuqori zichлик qulflovchi ulanishlarning yo\'qolishi va sinishini oldini oladi, birlashishlarni ishonchli qiladi va pol chigʻirlarni bartaraf etadi.',
+    laminate_hdf_benefit2_heading: 'Zarba chidamliligи',
+    laminate_hdf_benefit2_text: 'Zichlik laminat ogʻir buyumlarning tushishi, mebel oyoqlari yoki tumshuq zarbasiga oson chidaydı, chuqur bosmalarni qoldirmaydi.',
+    laminate_hdf_benefit3_heading: 'Nam chidamlig\'i',
+    laminate_hdf_benefit3_text: 'Plita qancha zichliq boʻlsa, unda shu qadar kam pori bor, shuning uchun material suv bilan yangil tozalash yoki suv toshib qoʻyganda ancha sekinroq suv so\'radl va kamroq bumsiradi.',
+
     // Menu
     menu_admin_manage: 'Mahsulotlarni boshqarish',
     menu_logout: 'Chiqish',
@@ -467,11 +607,16 @@ export const translations = {
     nav_favorites: 'Избранное',
     nav_dashboard: 'Панель',
     nav_about: 'О нас',
+    nav_laminat_about: 'О ламинате',
+    nav_laminat_tech: 'Технологии',
     nav_contact: 'Контакты',
     nav_home: 'Главная',
     nav_cart: 'Корзина',
     nav_profile: 'Профиль',
     nav_login: 'Вход',
+    
+    // Modal
+    modal_close: 'Закрыть',
 
     // Hero
     hero_badge: 'Премиальное напольное покрытие',
@@ -598,6 +743,8 @@ export const translations = {
     contact_hours_sun_time: 'Выходной',
     contact_form_title: 'Отправить сообщение',
     contact_form_subtitle: 'Заполните форму и мы скоро свяжемся с вами.',
+    contact_form_required: '(обязательно)',
+    contact_form_optional: '(необязательно)',
     contact_form_name: 'Имя',
     contact_form_name_placeholder: 'Ваше имя',
     contact_form_phone: 'Телефон',
@@ -688,6 +835,59 @@ export const translations = {
     admin_messages: 'Сообщения',
     admin_settings: 'Настройки',
 
+    // Laminate Info Page
+    laminate_pill: 'О ламинате',
+    laminate_main_title: 'Понимание технологии ламината',
+    laminate_main_subtitle: 'Узнайте о технологиях и особенностях, которые делают премиальный ламинат Laminor лучшим выбором для вашего дома.',
+    laminate_benefits_title: 'Ключевые преимущества',
+    laminate_classes_title: 'Классы ламината (AC)',
+    laminate_class_column: 'Класс',
+    laminate_wear_column: 'Устойчивость к износу',
+    laminate_apartment_column: 'Срок в квартире',
+    laminate_office_column: 'Срок в офисе',
+    laminate_greencore_title: 'Технология Green Core',
+    laminate_greencore_desc: 'Ламинат Laminor с технологией Green Core использует влагостойкую HDF-плиту. Это снижает риск разбухания пола, защищает замковую систему от воздействия влаги и продлевает срок службы напольного покрытия.',
+    laminate_greencore_benefit1_heading: 'Повышенная влагостойкость',
+    laminate_greencore_benefit1_text: 'Благодаря специальным добавкам HDF-плита медленнее впитывает влагу. Снижается риск разбухания пола при влажной уборке или случайном проливе воды.',
+    laminate_greencore_benefit2_heading: 'Сохраняет свою форму',
+    laminate_greencore_benefit2_text: 'Вероятность деформации при изменении уровня влажности значительно ниже.',
+    laminate_greencore_benefit3_heading: 'Более долговечная замковая система',
+    laminate_greencore_benefit3_text: 'За счёт уменьшенного воздействия влаги снижается риск расшатывания и повреждения замковых соединений.',
+    laminate_overlay_title: 'Плёнка Overlay (защитный слой)',
+    laminate_overlay_desc: 'Плёнка overlay (оверлей) — это самый верхний, прозрачный защитный слой напольного покрытия (ламината), который наносится поверх декоративной бумаги с рисунком.',
+    laminate_ac3_wear: '< 2000 обр.',
+    laminate_ac3_apartment: '3-5 лет',
+    laminate_ac3_office: '1-2 года',
+    laminate_ac4_wear: '< 4000 обр.',
+    laminate_ac4_apartment: '7-10 лет',
+    laminate_ac4_office: '5-7 лет',
+    laminate_ac5_wear: '< 6500 обр.',
+    laminate_ac5_apartment: '10-15 лет',
+    laminate_ac5_office: '7-10 лет',
+    laminate_overlay_conclusion: 'Чем выше показатель AC, тем выше устойчивость ламината к истиранию, царапинам и ежедневным нагрузкам. Поэтому ламинат класса AC5 (33 класс) считается оптимальным выбором для помещений с высокой проходимостью.',
+    laminate_eir_title: 'Технология EIR Surface',
+    laminate_eir_desc: 'EIR Surface (Embossed In Register) — это современная технология производства ламината, при которой рельеф поверхности (углубления и выступы) точно совпадает с рисунком древесных волокон и сучков на декоративном слое.',
+    laminate_eir_benefit1_heading: 'Максимально реалистичный внешний вид натурального дерева',
+    laminate_eir_benefit1_text: 'Волокна, сучки и текстура древесины не только видны, но и ощущаются при прикосновении.',
+    laminate_eir_benefit2_heading: 'Премиальный внешний вид',
+    laminate_eir_benefit2_text: 'По сравнению с обычным ламинатом выглядит значительно более дорого и естественно.',
+    laminate_eir_benefit3_heading: 'Полное совпадение рельефа и рисунка',
+    laminate_eir_benefit3_text: 'Каждое углубление и выступ на поверхности точно соответствует элементам древесного рисунка.',
+    laminate_eir_benefit4_heading: 'Тактильный эффект',
+    laminate_eir_benefit4_text: 'При ходьбе по полу и прикосновении создаётся ощущение настоящего деревянного покрытия.',
+    laminate_eir_benefit5_heading: 'Меньшая заметность мелких царапин',
+    laminate_eir_benefit5_text: 'Благодаря рельефной поверхности мелкие повреждения и царапины менее заметны, чем на гладком ламинате.',
+    laminate_uniclic_title: 'Система замков Uniclic',
+    laminate_uniclic_desc: 'Uniclic — это одна из самых надежных запатентованных замковых систем для ламината, разработанная бельгийской компанией Unilin. Она позволяет быстро и прочно соединять панели между собой одним щелчком без использования клея, обеспечивая влагостойкость стыков и возможность укладки своими руками.',
+    laminate_hdf_title: 'Плотность HDF',
+    laminate_hdf_desc: 'Плотность ламината — это физическая характеристика плиты-основы (HDF, High Density Fiberboard), которая показывает, сколько весит один кубический метр спрессованного древесного волокна (измеряется в кг/м³). Этот показатель является главным фактором, определяющим надежность, долговечность и устойчивость пола к внешним воздействиям.',
+    laminate_hdf_benefit1_heading: 'Прочность замков',
+    laminate_hdf_benefit1_text: 'Высокая плотность предотвращает расшатывание и обламывание замковых соединений, что делает стыки надежными и исключает появление скрипов.',
+    laminate_hdf_benefit2_heading: 'Ударопрочность',
+    laminate_hdf_benefit2_text: 'Плотный ламинат легко выдерживает падение тяжелых предметов, ножки мебели или удары каблуков, не оставляя вмятин.',
+    laminate_hdf_benefit3_heading: 'Влагостойкость',
+    laminate_hdf_benefit3_text: 'Чем плотнее плита, тем меньше в ней пор, поэтому материал значительно медленнее впитывает воду и меньше разбухает при влажной уборке или пролитии жидкостей.',
+
     // Menu
     menu_admin_manage: 'Управление продуктами',
     menu_logout: 'Выход',
@@ -697,3 +897,4 @@ export const translations = {
 export function t(key, lang) {
   return translations[lang]?.[key] || translations.uz?.[key] || key
 }
+

@@ -129,7 +129,19 @@ function HomePage({ onOpenDetails, onAddToCart }) {
 
           <div className="preview-grid">
             {featuredProducts.map((product) => (
-              <article key={product.id} className="preview-card">
+              <article 
+                key={product.id} 
+                className="preview-card"
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenDetails(product)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    onOpenDetails(product)
+                  }
+                }}
+              >
                 <img src={product.image} alt={product.name} className="preview-image" loading="lazy" />
                 <div className="preview-body">
                   <div className="preview-category">{product.category}</div>
@@ -138,10 +150,16 @@ function HomePage({ onOpenDetails, onAddToCart }) {
                   <div className="preview-footer">
                     <div className="preview-price">{formatPrice(product.price)}</div>
                     <div className="flex gap-2">
-                      <button type="button" className="preview-btn subtle" onClick={() => onOpenDetails(product)}>
+                      <button type="button" className="preview-btn subtle" onClick={(e) => {
+                        e.stopPropagation()
+                        onOpenDetails(product)
+                      }}>
                         {t('featured_view', language)}
                       </button>
-                      <button type="button" className="preview-btn" onClick={() => onAddToCart(product)}>
+                      <button type="button" className="preview-btn" onClick={(e) => {
+                        e.stopPropagation()
+                        onAddToCart(product)
+                      }}>
                         {t('featured_add_cart', language)}
                       </button>
                     </div>

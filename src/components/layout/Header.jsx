@@ -2,14 +2,12 @@ import { NavLink, Link } from 'react-router-dom'
 import { brandAssets, primaryNavItems } from '../../data/siteData'
 import { useAuth } from '../../context/AuthContext'
 import { useLanguage } from '../../context/LanguageContext'
-import { useTheme } from '../../context/ThemeContext'
 import { t } from '../../data/translations'
-import { Globe, Sun, Moon } from 'lucide-react'
+import { Globe } from 'lucide-react'
 
 function Header({ cartCount, favoritesCount, onOpenCart, onToggleMobileMenu }) {
   const { user, isAuthenticated } = useAuth()
   const { language, toggleLanguage } = useLanguage()
-  const { theme, toggleTheme } = useTheme()
 
   const navTranslationKeys = {
     '/': 'nav_home',
@@ -30,14 +28,19 @@ function Header({ cartCount, favoritesCount, onOpenCart, onToggleMobileMenu }) {
         </Link>
 
         <nav className="hidden h-full md:flex">
-          {primaryNavItems.map((item) => (
-            <NavLink key={item.to} to={item.to} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              {navTranslationKeys[item.to] ? t(navTranslationKeys[item.to], language) : item.label}
-            </NavLink>
-          ))}
+          {primaryNavItems.filter((item) => item.to !== '/favorites').map((item) => {
+            // Show all items on lg+, but only critical items on md
+            const hideOnMd = ['/laminat-haqida', '/laminat-texnologiyalari'].includes(item.to);
+            const className = hideOnMd ? 'hidden lg:inline-flex' : '';
+            return (
+              <NavLink key={item.to} to={item.to} className={({ isActive }) => `nav-link ${className} ${isActive ? 'active' : ''}`}>
+                {navTranslationKeys[item.to] ? t(navTranslationKeys[item.to], language) : item.label}
+              </NavLink>
+            );
+          })}
         </nav>
 
-        <div className="ml-3 flex items-center gap-2">
+        <div className="ml-2 sm:ml-3 flex items-center gap-1 sm:gap-1.5 md:gap-2 lg:gap-3">
           <NavLink to="/favorites" className={({ isActive }) => `favorites-link hidden lg:inline-flex ${isActive ? 'active' : ''}`}>
             {language === 'uz' ? 'Saqlanganlar' : 'Избранное'}
             <span>{favoritesCount}</span>
@@ -47,27 +50,16 @@ function Header({ cartCount, favoritesCount, onOpenCart, onToggleMobileMenu }) {
             {language === 'uz' ? 'Dashboard' : 'Панель'}
           </NavLink>
 
-          {/* Theme Toggle Button */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs font-bold text-white/65 transition hover:border-white/20 hover:text-white"
-            aria-label="Toggle theme"
-            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-          >
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
-
           {/* Language Toggle Button */}
           <button
             type="button"
             onClick={toggleLanguage}
-            className="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs font-bold text-white/65 transition hover:border-white/20 hover:text-white"
+            className="flex items-center gap-1 sm:gap-1.5 rounded-lg border border-white/10 px-2 sm:px-2.5 md:px-3 py-1.5 sm:py-2 text-[7px] sm:text-[8px] md:text-xs font-bold text-white/65 transition hover:border-white/20 hover:text-white whitespace-nowrap"
             aria-label="Toggle language"
             title={`Current: ${language.toUpperCase()}`}
           >
-            <Globe size={16} />
-            <span>{language.toUpperCase()}</span>
+            <Globe size={14} />
+            <span className="hidden sm:inline">{language.toUpperCase()}</span>
           </button>
 
           {/* Profile Button */}
@@ -88,7 +80,7 @@ function Header({ cartCount, favoritesCount, onOpenCart, onToggleMobileMenu }) {
           </NavLink>
 
           <button type="button" onClick={onOpenCart} className="nav-cart-btn">
-            {language === 'uz' ? 'Savat' : 'Корзина'}
+            {t('nav_cart', language)}
             <span className={`cart-badge ${cartCount ? 'pop' : ''}`}>{cartCount}</span>
           </button>
 

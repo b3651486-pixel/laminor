@@ -171,11 +171,11 @@ img {
   }
 
   .favorites-link span {
-    @apply inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--color-blue-light)] px-1.5 text-[10px] font-bold text-[var(--color-blue)];
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--color-green-light)] px-1.5 text-[10px] font-bold text-[var(--color-green)];
   }
 
   .favorites-link.active {
-    @apply border-[var(--color-blue)] bg-[var(--color-blue)]/15 text-white;
+    @apply border-[var(--color-green)] bg-[var(--color-green)]/15 text-white;
   }
 
   .hero-section {

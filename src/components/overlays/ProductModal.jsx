@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
 import { t } from '../../data/translations'
 
-function ProductModal({ product, favorites, onClose, onToggleFavorite, onAddToCart }) {
+function ProductModal({ product, favorites, onClose, onToggleFavorite, onAddToCart, onQuickOrder }) {
   const { language } = useLanguage()
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
@@ -128,7 +128,7 @@ function ProductModal({ product, favorites, onClose, onToggleFavorite, onAddToCa
                 <button type="button" className="buy-btn" onClick={() => onAddToCart(product)}>
                   Savatga qo'shish
                 </button>
-                <button type="button" className="buy-btn subtle" onClick={() => { onAddToCart(product); onClose(); }}>
+                <button type="button" className="buy-btn subtle" onClick={() => onQuickOrder && onQuickOrder(product)}>
                   Sotib olish
                 </button>
               </div>

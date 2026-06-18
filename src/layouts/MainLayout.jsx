@@ -178,6 +178,19 @@ function MainLayout() {
     pushToast(t('toast_order_prepared', language))
   }
 
+  const handleQuickOrderFromModal = (product) => {
+    // Add single item, close modal, navigate to contact and prefill order message
+    addToCart(product)
+    setSelectedProduct(null)
+    navigate('/contact')
+    setContactForm((prev) => ({
+      ...prev,
+      goal: 'Buyurtma berish',
+      message: `Buyurtma: ${product.name} x1`,
+    }))
+    pushToast(t('toast_order_prepared', language))
+  }
+
   const overlayOpen = cartOpen || filtersOpen || mobileMenuOpen || selectedProduct
 
   return (

@@ -28,13 +28,34 @@ function ProductModal({ product, favorites, onClose, onToggleFavorite, onAddToCa
   return (
     <div className="product-modal open">
       <div className="product-modal-card">
-        <button type="button" className="product-modal-close" onClick={onClose}>
-          {t('modal_close', language)}
-        </button>
+        <div className="product-modal-top-actions">
+          <button type="button" className="product-modal-close" onClick={onClose}>
+            {t('modal_close', language)}
+          </button>
+        </div>
 
         <div className="product-modal-grid">
           <div className="product-modal-image-container">
             <img src={images[currentImageIndex]} alt={product.name} className="product-modal-image" />
+
+            <button
+              type="button"
+              className="product-modal-fav"
+              onClick={() => onToggleFavorite(product.id)}
+              aria-pressed={favorites.includes(product.id)}
+              aria-label={favorites.includes(product.id) ? 'Saqlangan' : 'Saqlash'}
+              title={favorites.includes(product.id) ? 'Saqlangan' : 'Saqlash'}
+            >
+              {favorites.includes(product.id) ? (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 3.99 4 6.5 4c1.74 0 3.41.81 4.5 2.09C12.09 4.81 13.76 4 15.5 4 18.01 4 20 6 20 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              ) : (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.78 0L12 5.6l-1.02-1A5.5 5.5 0 0 0 3.2 4.6 5.5 5.5 0 0 0 3.2 13.4L12 21l8.8-7.6a5.5 5.5 0 0 0 0-8.8z" />
+                </svg>
+              )}
+            </button>
             
             {hasMultipleImages && (
               <>

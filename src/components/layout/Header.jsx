@@ -46,9 +46,11 @@ function Header({ cartCount, favoritesCount, onOpenCart, onToggleMobileMenu }) {
             <span>{favoritesCount}</span>
           </NavLink>
 
-          <NavLink to={user?.role === 'admin' ? '/admin' : '/dashboard'} className={({ isActive }) => `dashboard-link hidden lg:inline-flex ${isActive ? 'active' : ''}`}>
-            {language === 'uz' ? 'Dashboard' : 'Панель'}
-          </NavLink>
+          {user?.role === 'admin' && (
+            <NavLink to="/admin" className={({ isActive }) => `dashboard-link hidden lg:inline-flex ${isActive ? 'active' : ''}`}>
+              {language === 'uz' ? 'Dashboard' : 'Панель'}
+            </NavLink>
+          )}
 
           {/* Language Toggle Button */}
           <button

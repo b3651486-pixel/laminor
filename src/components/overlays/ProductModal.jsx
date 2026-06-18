@@ -125,11 +125,11 @@ function ProductModal({ product, favorites, onClose, onToggleFavorite, onAddToCa
             <div className="product-modal-foot">
               <div className="product-price">{formatPrice(product.price)}</div>
               <div className="product-buttons">
-                <button type="button" className="buy-btn subtle" onClick={() => onToggleFavorite(product.id)}>
-                  {favorites.includes(product.id) ? 'Saqlangan' : "Saqlash"}
-                </button>
                 <button type="button" className="buy-btn" onClick={() => onAddToCart(product)}>
                   Savatga qo'shish
+                </button>
+                <button type="button" className="buy-btn subtle" onClick={() => { onAddToCart(product); onClose(); }}>
+                  Sotib olish
                 </button>
               </div>
             </div>

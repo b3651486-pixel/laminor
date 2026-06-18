@@ -40,17 +40,10 @@ function App() {
               <Route path="/dashboard" element={<DashboardRoute />} />
             </Route>
 
-            {/* PROTECTED */}
-            <Route
-              path="/profile"
-              element={
-                <ProtectedRoute>
-                  <ProfilePage />
-                </ProtectedRoute>
-              }
-            />
+            {/* Profile (public - shows login/register or profile) */}
+            <Route path="/profile" element={<ProfilePage />} />
 
-            {/* ADMIN ONLY */}
+            {/* PROTECTED */}
             <Route
               path="/admin"
               element={

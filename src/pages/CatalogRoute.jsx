@@ -1,8 +1,15 @@
-import { useOutletContext } from 'react-router-dom'
+import { useOutletContext, useNavigate } from 'react-router-dom'
 import CatalogPage from './CatalogPage'
 
 function CatalogRoute() {
   const context = useOutletContext()
+  const navigate = useNavigate()
+  
+  const handleQuickOrder = (product) => {
+    context.addToCart(product)
+    navigate('/contact')
+  }
+  
   return (
     <CatalogPage
       filters={context.filters}
@@ -22,6 +29,7 @@ function CatalogRoute() {
       onToggleFavorite={context.toggleFavorite}
       onOpenDetails={context.setSelectedProduct}
       onAddToCart={context.addToCart}
+      onQuickOrder={handleQuickOrder}
     />
   )
 }

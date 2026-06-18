@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import { badgeLabel, badgeMap, formatPrice } from '../../data/siteData'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useLanguage } from '../../context/LanguageContext'
+import { t } from '../../data/translations'
 
-function ProductCard({ product, listMode, favorites, onToggleFavorite, onOpenDetails, onAddToCart, showPrice = true }) {
+function ProductCard({ product, listMode, favorites, onToggleFavorite, onOpenDetails, onAddToCart, onQuickOrder, showPrice = true }) {
+  const { language } = useLanguage()
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
   const images = product.images && product.images.length > 0 ? product.images : [product.image]
@@ -136,15 +139,15 @@ function ProductCard({ product, listMode, favorites, onToggleFavorite, onOpenDet
             <div className="product-buttons product-buttons-vertical">
               <button type="button" className="buy-btn subtle" onClick={(e) => {
                 e.stopPropagation()
-                onOpenDetails(product)
+                onAddToCart(product)
               }}>
-                Tafsilot
+                {t('btn_add_to_cart', language)}
               </button>
               <button type="button" className="buy-btn" onClick={(e) => {
                 e.stopPropagation()
-                onAddToCart(product)
+                onQuickOrder(product)
               }}>
-                Savatga qo'shish
+                {t('btn_order_now', language)}
               </button>
             </div>
           </div>
@@ -154,15 +157,15 @@ function ProductCard({ product, listMode, favorites, onToggleFavorite, onOpenDet
             <div className="product-buttons">
               <button type="button" className="buy-btn subtle" onClick={(e) => {
                 e.stopPropagation()
-                onOpenDetails(product)
+                onAddToCart(product)
               }}>
-                Tafsilot
+                {t('btn_add_to_cart', language)}
               </button>
               <button type="button" className="buy-btn" onClick={(e) => {
                 e.stopPropagation()
-                onAddToCart(product)
+                onQuickOrder(product)
               }}>
-                Sotib olish
+                {t('btn_order_now', language)}
               </button>
             </div>
           </div>

@@ -7,9 +7,9 @@ import glavniyPhoto1 from '../components/glavniy_photo1.jpg'
 import glavniyPhoto2 from '../components/glavniy_photo2.jpg'
 import glavniyPhoto3 from '../components/glavniy_photo3.jpg'
 
-function HomePage({ onOpenDetails, onAddToCart }) {
+function HomePage({ onOpenDetails, onAddToCart, onQuickOrder, favorites, onToggleFavorite }) {
   const { language } = useLanguage()
-  const featuredProducts = products.slice(0, 3)
+  const featuredProducts = products.slice(0, 4)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   
   // Carousel images - hero background carousel
@@ -142,6 +142,12 @@ function HomePage({ onOpenDetails, onAddToCart }) {
                   }
                 }}
               >
+                <button type="button" className="favorite-btn" onClick={(e) => {
+                  e.stopPropagation()
+                  onToggleFavorite(product.id)
+                }}>
+                  {favorites.includes(product.id) ? '♥' : '♡'}
+                </button>
                 <img src={product.image} alt={product.name} className="preview-image" loading="lazy" />
                 <div className="preview-body">
                   <div className="preview-category">{product.category}</div>
@@ -152,15 +158,15 @@ function HomePage({ onOpenDetails, onAddToCart }) {
                     <div className="flex gap-2">
                       <button type="button" className="preview-btn subtle" onClick={(e) => {
                         e.stopPropagation()
-                        onOpenDetails(product)
+                        onAddToCart(product)
                       }}>
-                        {t('featured_view', language)}
+                        {t('btn_add_to_cart', language)}
                       </button>
                       <button type="button" className="preview-btn" onClick={(e) => {
                         e.stopPropagation()
-                        onAddToCart(product)
+                        onQuickOrder(product)
                       }}>
-                        {t('featured_add_cart', language)}
+                        {t('btn_order_now', language)}
                       </button>
                     </div>
                   </div>

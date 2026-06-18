@@ -23,12 +23,25 @@ function CatalogPage({
   onToggleFavorite,
   onOpenDetails,
   onAddToCart,
+  onQuickOrder,
 }) {
   const { language } = useLanguage()
 
   const allCategories = ['Classic', 'Comfort', 'Grand']
   const allThicknesses = ['8 mm', '10 mm', '12 mm']
   const allTags = ['Waterproof', 'Heat-resistant', 'Green Core']
+  
+  const categoryNames = {
+    'Classic': t('category_classic', language),
+    'Comfort': t('category_comfort', language),
+    'Grand': t('category_grand', language),
+  }
+  
+  const tagNames = {
+    'Waterproof': t('feature_waterproof', language),
+    'Heat-resistant': t('feature_heat_resistant', language),
+    'Green Core': t('feature_green_core', language),
+  }
 
   return (
     <section className="catalog-page">
@@ -70,7 +83,7 @@ function CatalogPage({
             {allCategories.map((item) => (
               <FilterOption
                 key={item}
-                label={item}
+                label={categoryNames[item]}
                 count={products.filter((p) => p.category === item).length}
                 active={filters.categories.includes(item)}
                 onClick={() => onToggleFilter('categories', item)}
@@ -98,7 +111,7 @@ function CatalogPage({
             {allTags.map((item) => (
               <FilterOption
                 key={item}
-                label={item}
+                label={tagNames[item]}
                 count={products.filter((p) => p.tags.includes(item)).length}
                 active={filters.tags.includes(item)}
                 onClick={() => onToggleTagFilter(item)}
@@ -152,6 +165,7 @@ function CatalogPage({
                 onToggleFavorite={onToggleFavorite}
                 onOpenDetails={onOpenDetails}
                 onAddToCart={onAddToCart}
+                onQuickOrder={onQuickOrder}
               />
             ))}
           </div>

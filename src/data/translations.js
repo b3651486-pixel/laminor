@@ -52,6 +52,8 @@ export const translations = {
     featured_see_all: 'View all',
     featured_view: 'View',
     featured_add_cart: 'Add to cart',
+    btn_add_to_cart: 'Add to cart',
+    btn_order_now: 'Place order',
 
     // CTA
     cta_title: 'Need reliable flooring for a modern interior?',
@@ -83,6 +85,23 @@ export const translations = {
     catalog_result_count: 'products found',
     catalog_search_placeholder: 'Search products...',
     catalog_filter_btn: 'Filters',
+    
+    // Category names
+    category_classic: 'Classic',
+    category_comfort: 'Comfort',
+    category_grand: 'Grand',
+    
+    // Feature names
+    feature_waterproof: 'Waterproof',
+    feature_heat_resistant: 'Heat-resistant',
+    feature_green_core: 'Green Core',
+    
+    // Favorites Page
+    favorites_pill: 'Favorites',
+    favorites_title: 'Saved products',
+    favorites_subtitle: 'Your favorite collections are saved here. You can return to them, view details, or add to cart.',
+    favorites_empty_title: 'No saved products yet',
+    favorites_empty_text: 'Products marked with a heart in the catalog will appear here.',
 
     // About Page
     about_pill: 'About',
@@ -168,6 +187,15 @@ export const translations = {
     toast_message_received: 'Your message was received. We will contact you soon.',
     toast_empty_cart: 'Cart is empty',
     toast_order_prepared: 'Order form prepared',
+
+    // Cart Panel
+    cart_title: 'Cart',
+    cart_empty_title: 'Cart is empty',
+    cart_empty_text: 'Add products',
+    cart_total: 'Total:',
+    cart_checkout: 'Place order',
+    cart_delete: 'Delete',
+    cart_delivery_note: 'Free delivery in Tashkent',
 
     // Dashboard
     dashboard_pill: 'Dashboard',
@@ -353,6 +381,8 @@ export const translations = {
     featured_see_all: 'Barchasini ko\'rish',
     featured_view: 'Ko\'rish',
     featured_add_cart: 'Savatga',
+    btn_add_to_cart: 'Savatga qo\'shish',
+    btn_order_now: 'Buyurtma berish',
 
     // CTA
     cta_title: 'Zamonaviy interyer uchun ishonchli pol qoplamasi kerakmi?',
@@ -384,6 +414,23 @@ export const translations = {
     catalog_result_count: 'ta mahsulot topildu',
     catalog_search_placeholder: 'Mahsulot qidirish...',
     catalog_filter_btn: 'Filtrlar',
+    
+    // Category names
+    category_classic: 'Klassik',
+    category_comfort: 'Komfort',
+    category_grand: 'Grand',
+    
+    // Feature names
+    feature_waterproof: 'Suv o\'tkasmaydi',
+    feature_heat_resistant: 'Issiqlikka chidamli',
+    feature_green_core: 'Green Core',
+
+    // Favorites Page
+    favorites_pill: 'Saqlanganlar',
+    favorites_title: 'Saqlab qo\'yilgan mahsulotlar',
+    favorites_subtitle: 'Yoqtirib qo\'yilgan kolleksiyalar shu yerda jamlanadi. Bu joydan ularga qaytib ko\'rish, tafsilot ochish yoki savatga qo\'shish mumkin.',
+    favorites_empty_title: 'Hozircha saqlangan mahsulot yo\'q',
+    favorites_empty_text: 'Katalogda yurakcha bosilgan mahsulotlar shu yerda chiqadi.',
 
     // About Page
     about_pill: 'Biz haqimizda',
@@ -469,6 +516,15 @@ export const translations = {
     toast_message_received: 'Xabaringiz qabul qilindi. Tez orada siz bilan bog\'lanamiz.',
     toast_empty_cart: 'Savat hozircha bo\'sh',
     toast_order_prepared: 'Buyurtma formasi tayyorlandi',
+
+    // Cart Panel
+    cart_title: 'Savat',
+    cart_empty_title: 'Savat bo\'sh',
+    cart_empty_text: 'Mahsulot qo\'shing',
+    cart_total: 'Jami:',
+    cart_checkout: 'Buyurtma berish',
+    cart_delete: 'O\'chirish',
+    cart_delivery_note: 'Toshkent bo\'yicha bepul yetkazib berish',
 
     // Dashboard
     dashboard_pill: 'Dashboard',
@@ -654,6 +710,8 @@ export const translations = {
     featured_see_all: 'Смотреть все',
     featured_view: 'Просмотр',
     featured_add_cart: 'В корзину',
+    btn_add_to_cart: 'В корзину',
+    btn_order_now: 'Оформить заказ',
 
     // CTA
     cta_title: 'Нужно надежное напольное покрытие для современного интерьера?',
@@ -685,6 +743,23 @@ export const translations = {
     catalog_result_count: 'товаров найдено',
     catalog_search_placeholder: 'Искать товары...',
     catalog_filter_btn: 'Фильтры',
+    
+    // Category names
+    category_classic: 'Классик',
+    category_comfort: 'Комфорт',
+    category_grand: 'Гранд',
+    
+    // Feature names
+    feature_waterproof: 'Водостойкий',
+    feature_heat_resistant: 'Теплостойкий',
+    feature_green_core: 'Green Core',
+
+    // Favorites Page
+    favorites_pill: 'Избранное',
+    favorites_title: 'Сохраненные товары',
+    favorites_subtitle: 'Ваши избранные коллекции сохраняются здесь. Вы можете вернуться к ним, просмотреть детали или добавить в корзину.',
+    favorites_empty_title: 'У вас еще нет сохраненных товаров',
+    favorites_empty_text: 'Товары, отмеченные сердечком в каталоге, будут появляться здесь.',
 
     // About Page
     about_pill: 'О нас',
@@ -770,6 +845,15 @@ export const translations = {
     toast_message_received: 'Ваше сообщение получено. Мы скоро свяжемся с вами.',
     toast_empty_cart: 'Корзина пуста',
     toast_order_prepared: 'Форма заказа подготовлена',
+
+    // Cart Panel
+    cart_title: 'Корзина',
+    cart_empty_title: 'Корзина пуста',
+    cart_empty_text: 'Добавьте товары',
+    cart_total: 'Итого:',
+    cart_checkout: 'Оформить заказ',
+    cart_delete: 'Удалить',
+    cart_delivery_note: 'Бесплатная доставка в Ташкенте',
 
     // Dashboard
     dashboard_pill: 'Панель управления',

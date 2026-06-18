@@ -264,6 +264,7 @@ function MainLayout() {
         onClose={() => setSelectedProduct(null)}
         onToggleFavorite={toggleFavorite}
         onAddToCart={addToCart}
+        onQuickOrder={handleQuickOrderFromModal}
       />
 
       <div className={`toast ${toast ? 'show' : ''}`}>{toast}</div>

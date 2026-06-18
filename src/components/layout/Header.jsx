@@ -28,7 +28,7 @@ function Header({ cartCount, favoritesCount, onOpenCart, onToggleMobileMenu }) {
         </Link>
 
         <nav className="hidden h-full md:flex">
-          {primaryNavItems.filter((item) => item.to !== '/favorites').map((item) => {
+          {primaryNavItems.filter((item) => !['/','/favorites'].includes(item.to)).map((item) => {
             // Show all items on lg+, but only critical items on md
             const hideOnMd = ['/laminat-haqida', '/laminat-texnologiyalari'].includes(item.to);
             const className = hideOnMd ? 'hidden lg:inline-flex' : '';

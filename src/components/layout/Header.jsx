@@ -56,12 +56,12 @@ function Header({ cartCount, favoritesCount, onOpenCart, onToggleMobileMenu }) {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="flex items-center gap-1 sm:gap-1.5 rounded-lg border border-white/10 px-2 sm:px-2.5 md:px-3 py-1.5 sm:py-2 text-[7px] sm:text-[8px] md:text-xs font-bold text-white/65 transition hover:border-white/20 hover:text-white whitespace-nowrap"
+            className="flex items-center justify-center gap-1 sm:gap-1.5 h-10 rounded-lg border border-white/10 px-2 sm:px-3 md:px-4 text-[8px] sm:text-[9px] md:text-xs font-bold text-white/65 transition hover:border-white/20 hover:text-white whitespace-nowrap"
             aria-label="Toggle language"
             title={`Current: ${language.toUpperCase()}`}
           >
-            <Globe size={14} />
-            <span className="hidden sm:inline">{language.toUpperCase()}</span>
+            <Globe size={14} className="sm:w-4 sm:h-4" />
+            <span className="text-[8px] sm:text-[9px] md:text-xs font-bold">{language.toUpperCase()}</span>
           </button>
 
           {/* Profile Button */}

@@ -1,4 +1,4 @@
-import { Outlet, useNavigate } from 'react-router-dom'
+import { Outlet, useNavigate, useLocation } from 'react-router-dom'
 import { useEffect, useMemo, useState } from 'react'
 import Header from '../components/layout/Header'
 import MobileMenu from '../components/layout/MobileMenu'
@@ -11,6 +11,7 @@ import { t } from '../data/translations'
 
 function MainLayout() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { language } = useLanguage()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
@@ -170,6 +171,12 @@ function MainLayout() {
 
     setCartOpen(false)
     navigate('/contact')
+    
+    // Always scroll to top
+    setTimeout(() => {
+      window.scrollTo(0, 0)
+    }, 100)
+    
     setContactForm((prev) => ({
       ...prev,
       goal: 'Buyurtma berish',
@@ -183,6 +190,12 @@ function MainLayout() {
     addToCart(product)
     setSelectedProduct(null)
     navigate('/contact')
+    
+    // Always scroll to top
+    setTimeout(() => {
+      window.scrollTo(0, 0)
+    }, 100)
+    
     setContactForm((prev) => ({
       ...prev,
       goal: 'Buyurtma berish',
